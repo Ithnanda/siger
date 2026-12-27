@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cek-git.mjs\"",
+            "timeout": 30,
+            "statusMessage": "Cek perubahan yang belum di-commit atau di-push"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# Dependensi dan hasil build
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+# Rahasia: hanya .env.example yang boleh masuk repo
+.env*
+!.env.example
+
+# Data lokal dan file unggahan (master dan tampilan disimpan di disk server, bukan di repo)
+/storage/
+/uploads/
+
+# Sistem
+.DS_Store
+Thumbs.db
+*.log
