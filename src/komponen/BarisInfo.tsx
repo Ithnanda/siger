@@ -9,7 +9,7 @@ export function BarisInfo({ ikon, judul, isi }: { ikon: NamaIkon; judul: string;
         <Ikon nama={ikon} className="absolute top-5 left-0 size-6 text-teks" />
         {judul}
       </dt>
-      <dd className="[overflow-wrap:anywhere]">{isi}</dd>
+      <dd>{isi}</dd>
     </div>
   );
 }

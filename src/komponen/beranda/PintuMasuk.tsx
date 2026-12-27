@@ -6,12 +6,13 @@ import { teks } from "@/teks/id";
 // Kartu QR: dua langkah saja karena memang hanya dua (pindai, pilih). Di HP judulnya h2, di web h3.
 function KartuQr({ judul, Judul, id, tambahan }: { judul: string; Judul: "h2" | "h3"; id: string; tambahan?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-5 rounded-petak bg-permukaan p-5 lg:p-6">
+    <div className="flex flex-col gap-5 rounded-petak bg-permukaan px-[20px] py-5 lg:p-6">
       <div className="flex flex-wrap items-start gap-4">
         <span className="flex size-16 shrink-0 items-center justify-center rounded-tombol border-2 border-teks">
           <Ikon nama="qr" className="size-8" />
         </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        {/* basis 11rem: di huruf besar teks turun ke bawah ikon, bukan menyempit sampai beberapa huruf per baris. */}
+        <div className="flex min-w-0 grow basis-[11rem] flex-col gap-1">
           <Judul id={id} className={JUDUL_KARTU}>
             {judul}
           </Judul>
@@ -21,7 +22,7 @@ function KartuQr({ judul, Judul, id, tambahan }: { judul: string; Judul: "h2" | 
       {/* Nomor bawaan <ol> (bukan list-style: none) supaya Safari dan VoiceOver tetap membacanya sebagai daftar. */}
       <ol className="flex list-decimal flex-col gap-3 pl-8 marker:font-judul marker:text-judul-3 marker:text-aksen-teks">
         {teks.beranda.langkahQr.map((langkah) => (
-          <li key={langkah} className="pl-2">
+          <li key={langkah} className="pl-[8px]">
             {langkah}
           </li>
         ))}

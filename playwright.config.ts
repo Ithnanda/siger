@@ -19,7 +19,9 @@ export default defineConfig({
   webServer: {
     command: "npm run build && npm run start -- --port 3100",
     url: "http://localhost:3100",
-    reuseExistingServer: !process.env.CI,
+    // Tidak memakai ulang server yang sudah jalan: server lama di port 3100 membuat tes diam-diam
+    // menguji build lama. Bila port terpakai, Playwright gagal dengan pesan yang jelas.
+    reuseExistingServer: false,
     timeout: 300_000,
   },
 });

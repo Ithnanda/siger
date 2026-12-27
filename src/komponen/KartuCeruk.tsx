@@ -10,7 +10,7 @@ const TATA = {
   },
   kecil: {
     kartu: "flex gap-4 border-b border-ornamen pb-4 lg:flex-col lg:gap-3 lg:border-b-0 lg:pb-0",
-    ceruk: "h-[88px] w-[72px] shrink-0 lg:h-[220px] lg:w-full",
+    ceruk: "h-[5.5rem] w-[4.5rem] shrink-0 lg:h-[220px] lg:w-full",
   },
 } as const;
 
@@ -45,7 +45,7 @@ export function KartuCeruk({
             Unggulan
           </p>
         )}
-        <h3 className="font-judul text-judul-3 [overflow-wrap:anywhere]">{nama}</h3>
+        <h3 className="font-judul text-judul-3">{nama}</h3>
         <p className="text-kecil text-teks-2">{ruang}</p>
       </div>
     </article>

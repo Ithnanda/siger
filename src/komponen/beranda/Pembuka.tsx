@@ -19,7 +19,7 @@ export function Pembuka() {
       }
     >
       <p className="font-semibold text-aksen-teks">{infoMuseum.sapaan}</p>
-      <h1 id="judul-beranda" className="font-judul text-judul-1 [overflow-wrap:break-word]">
+      <h1 id="judul-beranda" className="font-judul text-judul-1">
         {teks.beranda.judul}
       </h1>
       <p className="max-w-[600px] text-teks-2">{infoMuseum.pengantarBeranda}</p>

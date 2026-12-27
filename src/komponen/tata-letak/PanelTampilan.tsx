@@ -26,7 +26,7 @@ function penyimpananPerangkat(): Storage | null {
 
 function Pilihan({ nama, terpilih, onPilih, label }: { nama: string; terpilih: boolean; onPilih: () => void; label: string }) {
   return (
-    <label className="flex min-h-12 items-center gap-3 rounded-tombol px-2 hover:bg-permukaan">
+    <label className="flex min-h-12 items-center gap-[12px] rounded-tombol px-[8px] hover:bg-permukaan">
       <input type="radio" name={nama} checked={terpilih} onChange={onPilih} className="size-6 shrink-0 accent-teks" />
       <span>{label}</span>
     </label>
@@ -68,7 +68,7 @@ export function PanelTampilan({ onTutup }: { onTutup: () => void }) {
       aria-labelledby={`${id}-judul`}
       onCancel={batalkan}
       onClose={onTutup}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(100%-2rem,32rem)] overflow-y-auto rounded-petak bg-latar p-6 text-teks backdrop:bg-tinta/70"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(100%-16px,32rem)] max-w-[calc(100%-16px)] overflow-y-auto rounded-petak bg-latar px-[16px] py-4 text-teks sm:p-6 backdrop:bg-tinta/70"
     >
       <h2 id={`${id}-judul`} className="font-judul text-judul-2">
         {teks.panelTampilan.judul}
@@ -91,7 +91,7 @@ export function PanelTampilan({ onTutup }: { onTutup: () => void }) {
 
       <fieldset className="mt-6">
         <legend className="font-semibold">{teks.panelTampilan.ukuranHuruf}</legend>
-        <div className="mt-2 grid grid-cols-2 gap-1">
+        <div className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(min(100%,8rem),1fr))] gap-1">
           {PILIHAN_UKURAN.map((ukuran) => (
             <Pilihan
               key={ukuran}

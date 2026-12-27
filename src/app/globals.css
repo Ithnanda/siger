@@ -149,7 +149,10 @@ html {
     cursor: not-allowed;
   }
 
+  /* overflow-wrap: anywhere (bukan break-word) supaya kata panjang di huruf 200% juga mengecilkan
+     lebar minimum kolom flex dan grid, sehingga halaman tidak melebar di layar 360 px. */
   body {
     @apply bg-latar text-teks font-isi text-isi;
+    overflow-wrap: anywhere;
   }
 }

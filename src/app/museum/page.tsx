@@ -83,7 +83,7 @@ export default function TentangMuseum() {
         lebarSamping="35rem"
         samping={<Ceruk label={teks.museum.fotoGedung} className="h-[22.5rem] px-12" />}
       >
-        <h1 id="judul-museum" className="font-judul text-judul-1 [overflow-wrap:break-word]">
+        <h1 id="judul-museum" className="font-judul text-judul-1">
           {teks.museum.judul}
         </h1>
         <p className="max-w-[600px] text-teks-2">{infoMuseum.pengantarTentang}</p>
