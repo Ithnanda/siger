@@ -25,6 +25,7 @@
   --color-teks: var(--color-tinta);
   --color-teks-2: var(--color-cokelat);
   --color-aksi: var(--color-emas);
+  --color-aksi-tekan: #f5d140;
   --color-aksi-teks: var(--color-tinta);
   --color-sorot: var(--color-salem);
   --color-sorot-teks: var(--color-tinta);
