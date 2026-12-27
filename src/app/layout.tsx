@@ -15,6 +15,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     // tema-awal.js mengubah data-tema dan data-ukuran sebelum React hidrasi.
     <html lang="id" className={`${fontJudul.variable} ${fontIsi.variable}`} suppressHydrationWarning>
       <head>
+        {/* Sengaja sinkron: tema harus terpasang sebelum halaman digambar. File kecil, tanpa impor. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/tema-awal.js" nonce={nonce} />
       </head>
       <body>{children}</body>

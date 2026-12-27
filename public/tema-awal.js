@@ -7,7 +7,7 @@
 
   try {
     if (window.matchMedia("(prefers-color-scheme: dark)").matches) tema = "malam";
-  } catch (galat) {
+  } catch {
     // Browser tanpa matchMedia: tetap tema Gading.
   }
 
@@ -21,7 +21,7 @@
       tema = data.tema;
       ukuran = String(data.ukuran);
     }
-  } catch (galat) {
+  } catch {
     // localStorage dilarang (Safari mode pribadi) atau isinya rusak: pakai bawaan.
   }
 
