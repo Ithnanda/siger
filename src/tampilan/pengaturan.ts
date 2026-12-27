@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Modul ini ikut ke browser (panel Aa). Tanpa jitless, Zod mencoba `new Function` untuk mode JIT,
+// dan CSP kita (tanpa unsafe-eval) mencatatnya sebagai pelanggaran.
+z.config({ jitless: true });
+
 // Pengaturan tampilan hanya disimpan di perangkat pengunjung, tidak pernah dikirim ke server.
 // public/tema-awal.js menerapkan aturan nilai yang sama sebelum halaman digambar.
 export const KUNCI_TAMPILAN = "siger:tampilan";

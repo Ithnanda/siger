@@ -1,5 +1,23 @@
 import { expect, test } from "@playwright/test";
 
+test("tidak ada kode yang dilanggar CSP di Beranda dan panel Aa", async ({ page }) => {
+  // Pelanggaran yang ditangkap browser (misalnya percobaan eval) tidak selalu muncul di konsol.
+  await page.addInitScript(() => {
+    const catatan: string[] = [];
+    (window as unknown as { pelanggaranCsp: string[] }).pelanggaranCsp = catatan;
+    document.addEventListener("securitypolicyviolation", (e) => {
+      catatan.push(`${e.violatedDirective} ${e.blockedURI} ${e.sourceFile}:${e.lineNumber}`);
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: /atur tampilan/i }).click();
+  await page.getByRole("dialog", { name: "Atur tampilan" }).getByRole("radio", { name: "Kontras tinggi" }).check();
+  await page.waitForLoadState("networkidle");
+
+  const pelanggaran = await page.evaluate(() => (window as unknown as { pelanggaranCsp: string[] }).pelanggaranCsp);
+  expect(pelanggaran).toEqual([]);
+});
+
 test("beranda dikirim dengan CSP bernonce dan header keamanan", async ({ page }) => {
   const pesanCsp: string[] = [];
   page.on("console", (pesan) => {
