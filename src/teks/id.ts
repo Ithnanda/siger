@@ -65,6 +65,17 @@ export const teks = {
     bacaTentang: "Baca tentang museum",
     sebelumBerangkat: "Sebelum berangkat",
   },
+  museum: {
+    judul: "Tentang Museum Lampung",
+    fotoGedung: "[Foto gedung museum dari pihak museum]",
+    kisah: "Kisah museum",
+    ruangPamer: "Ruang pamer",
+    ruangPamerKeterangan: "Koleksi yang ada di SIGER punya kode QR di labelnya.",
+    rencanakan: "Rencanakan kunjungan",
+    akses: "Akses untuk semua pengunjung",
+    // F6 menambah suara dan bahasa sederhana ke kalimat ini begitu panel Aa lengkap.
+    aksesTombolAa: "Di setiap halaman SIGER, tombol Aa di pojok kanan atas mengatur ukuran huruf dan kontras warna.",
+  },
   infoKunjungan: {
     jamBuka: "Jam buka",
     hargaTiket: "Harga tiket",

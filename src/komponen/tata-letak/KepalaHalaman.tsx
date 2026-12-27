@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { teks } from "@/teks/id";
+import { WADAH } from "./kelas";
 import { NavUtama } from "./NavUtama";
 import { TombolAa } from "./TombolAa";
 
@@ -7,7 +8,7 @@ import { TombolAa } from "./TombolAa";
 export function KepalaHalaman() {
   return (
     <header className="border-b border-ornamen bg-latar">
-      <div className="relative mx-auto flex min-h-16 max-w-isi items-center justify-between gap-4 px-4 sm:px-8 lg:min-h-[4.5rem]">
+      <div className={`${WADAH} relative flex min-h-16 items-center justify-between gap-4 lg:min-h-[4.5rem]`}>
         <TombolAa className="order-3" />
         <a
           href="#isi"

@@ -1,5 +1,6 @@
-// Kelas tata letak bersama (dokumen 06 bagian 9): margin HP 16, tablet 32; isi maksimal 75rem.
-export const WADAH = "mx-auto w-full max-w-isi px-4 sm:px-8";
+// Kelas tata letak bersama (dokumen 06 bagian 9): margin HP 16, tablet 32; di web isi maksimal 75rem
+// di tengah (margin 120 px di layar 1440), minimal 2rem. Dipakai kepala, isi, pembuka, dan kaki halaman.
+export const WADAH = "w-full px-4 sm:px-8 lg:px-[max(2rem,calc((100%-75rem)/2))]";
 
 // Jarak antarbagian: HP 48, tablet 64, web 96.
 export const JARAK_BAGIAN = "py-12 sm:py-16 lg:py-24";
