@@ -41,7 +41,7 @@ export function KartuCeruk({
       <Ceruk label={ukuran === "besar" ? "[Foto koleksi]" : "[Foto]"} className={tata.ceruk} />
       <div className="flex min-w-0 flex-col gap-1">
         {unggulan && (
-          <p className="self-start rounded-sm bg-pita px-2 font-judul text-kecil tracking-[0.08em] text-sorot-teks [font-variant-caps:all-small-caps]">
+          <p className="self-start rounded-sm bg-pita px-2 font-judul text-kecil tracking-[0.08em] text-sorot-teks [font-variant-caps:small-caps]">
             Unggulan
           </p>
         )}
