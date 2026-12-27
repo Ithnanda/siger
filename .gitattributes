@@ -1,0 +1,12 @@
+# Akhir baris LF di semua file teks, supaya skrip hook (.githooks) tetap jalan di Windows dan server Linux.
+* text=auto eol=lf
+
+# File biner: jangan diubah git
+*.png binary
+*.jpg binary
+*.webp binary
+*.pdf binary
+*.woff2 binary
+*.glb binary
+*.usdz binary
+*.figcraft binary
