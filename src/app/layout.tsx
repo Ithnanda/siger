@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { fontIsi, fontJudul } from "@/fonts";
+import { KakiHalaman } from "@/komponen/tata-letak/KakiHalaman";
+import { KepalaHalaman } from "@/komponen/tata-letak/KepalaHalaman";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +21,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/tema-awal.js" nonce={nonce} />
       </head>
-      <body>{children}</body>
+      {/* Padding bawah setinggi nav bawah supaya isi terakhir tidak tertutup di HP. */}
+      <body className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <KepalaHalaman />
+        {children}
+        <KakiHalaman />
+      </body>
     </html>
   );
 }

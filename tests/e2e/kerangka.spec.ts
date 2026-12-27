@@ -1,0 +1,79 @@
+import { expect, test } from "@playwright/test";
+
+const tombolAa = (page: import("@playwright/test").Page) => page.getByRole("button", { name: /atur tampilan/i });
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+test("tombol Aa adalah elemen pertama yang menerima fokus", async ({ page }) => {
+  await page.keyboard.press("Tab");
+  await expect(tombolAa(page)).toBeFocused();
+});
+
+test("Escape membatalkan pratinjau dan mengembalikan fokus ke tombol Aa", async ({ page }) => {
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Atur tampilan" });
+  await expect(dialog).toBeVisible();
+
+  await dialog.getByRole("radio", { name: "Malam, untuk ruang redup" }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "malam");
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "gading");
+  await expect(tombolAa(page)).toBeFocused();
+});
+
+test("ukuran huruf yang disimpan bertahan setelah halaman dimuat ulang", async ({ page }) => {
+  await tombolAa(page).click();
+  const dialog = page.getByRole("dialog", { name: "Atur tampilan" });
+  await dialog.getByRole("radio", { name: "200%" }).check();
+  await dialog.getByRole("button", { name: "Simpan" }).click();
+  await expect(dialog).toBeHidden();
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-ukuran", "200");
+});
+
+test("tautan Beranda ditandai sebagai halaman aktif", async ({ page }) => {
+  const nav = page.getByRole("navigation", { name: "Navigasi utama" });
+  await expect(nav.getByRole("link", { name: "Beranda" })).toHaveAttribute("aria-current", "page");
+});
+
+test("HP: nav bawah tidak menutupi elemen terakhir yang difokus keyboard", async ({ page }, info) => {
+  test.skip(info.project.name !== "hp", "nav bawah hanya di bawah 1024 px");
+  const nav = page.getByRole("navigation", { name: "Navigasi utama" });
+  await expect(nav).toHaveCSS("position", "fixed");
+
+  // Tautan terakhir sengaja diletakkan 40 px dari bawah layar, tepat di bawah nav bawah:
+  // browser menganggapnya sudah terlihat, jadi hanya scroll-padding yang membuatnya digulir keluar dari balik nav.
+  await page.evaluate(() => {
+    const main = document.querySelector("main")!;
+    const pengisi = document.createElement("div");
+    pengisi.style.height = "3000px";
+    main.prepend(pengisi);
+    const tautan = document.createElement("a");
+    tautan.href = "#isi";
+    tautan.textContent = "Tautan terakhir uji";
+    main.append(tautan);
+    const atasMutlak = tautan.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, atasMutlak - (window.innerHeight - 40));
+  });
+
+  await page.keyboard.press("Shift+Tab");
+  const terakhir = page.getByRole("link", { name: "Tautan terakhir uji" });
+  await expect(terakhir).toBeFocused();
+
+  const kotakNav = (await nav.boundingBox())!;
+  const kotakFokus = (await terakhir.boundingBox())!;
+  expect(kotakFokus.y + kotakFokus.height).toBeLessThanOrEqual(kotakNav.y);
+});
+
+test("web: nav berada di dalam kepala halaman dan tidak menempel", async ({ page }, info) => {
+  test.skip(info.project.name !== "web", "nav atas mulai 1024 px");
+  const nav = page.getByRole("banner").getByRole("navigation", { name: "Navigasi utama" });
+  await expect(nav).toBeVisible();
+  await expect(nav).not.toHaveCSS("position", "fixed");
+});

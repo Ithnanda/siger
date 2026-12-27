@@ -116,6 +116,17 @@ html[data-ukuran="200"] {
   font-size: 200%;
 }
 
+/* Nav bawah menempel di HP: elemen yang difokus keyboard digulir keluar dari baliknya. */
+html {
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+@media (width >= 64rem) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--color-fokus);
   outline-offset: 3px;
