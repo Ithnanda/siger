@@ -27,4 +27,15 @@
 
   document.documentElement.setAttribute("data-tema", tema);
   document.documentElement.setAttribute("data-ukuran", ukuran);
+
+  // Chrome bisa menawarkan pemasangan PWA sebelum React selesai dimuat (HP lambat).
+  // Tawaran disimpan di sini supaya TombolPasang tetap bisa memakainya.
+  try {
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.sigerTawaranPasang = e;
+    });
+  } catch {
+    // Lingkungan tanpa addEventListener: tombol Pasang memakai pendengarnya sendiri.
+  }
 })();

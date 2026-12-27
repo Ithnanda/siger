@@ -76,6 +76,14 @@ export const teks = {
     // F6 menambah suara dan bahasa sederhana ke kalimat ini begitu panel Aa lengkap.
     aksesTombolAa: "Di setiap halaman SIGER, tombol Aa di pojok kanan atas mengatur ukuran huruf dan kontras warna.",
   },
+  pasang: {
+    tombol: "Pasang SIGER di layar HP",
+  },
+  tidakDitemukan: {
+    judul: "Halaman tidak ditemukan",
+    keterangan: "Alamat ini tidak ada di SIGER. Mungkin kode QR-nya sudah lama atau alamatnya salah ketik.",
+    keBeranda: "Kembali ke Beranda",
+  },
   infoKunjungan: {
     jamBuka: "Jam buka",
     hargaTiket: "Harga tiket",

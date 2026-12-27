@@ -40,6 +40,23 @@ test.each<[string, Simpanan, boolean, string, string]>([
   expect(jalankan(simpanan, gelap)).toEqual([tema, ukuran]);
 });
 
+test("tawaran pemasangan yang datang sebelum React siap disimpan untuk tombol Pasang", () => {
+  const pendengar: Record<string, (e: Event) => void> = {};
+  const window = {
+    localStorage: { getItem: () => null },
+    matchMedia: () => ({ matches: false }),
+    addEventListener: (nama: string, fn: (e: Event) => void) => {
+      pendengar[nama] = fn;
+    },
+  } as Record<string, unknown>;
+  runInNewContext(SKRIP, { window, document });
+
+  const acara = new Event("beforeinstallprompt", { cancelable: true });
+  pendengar.beforeinstallprompt?.(acara);
+  expect(acara.defaultPrevented).toBe(true);
+  expect(window.sigerTawaranPasang).toBe(acara);
+});
+
 test("localStorage yang melempar error tetap menghasilkan bawaan tanpa error keluar", () => {
   expect(() => jalankan("melempar", false)).not.toThrow();
   expect(jalankan("melempar", false)).toEqual(["gading", "100"]);
