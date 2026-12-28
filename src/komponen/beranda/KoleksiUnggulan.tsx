@@ -1,5 +1,5 @@
 import { KartuCeruk } from "@/komponen/KartuCeruk";
-import { JARAK_BAGIAN, JUDUL_BAGIAN, WADAH } from "@/komponen/tata-letak/kelas";
+import { JARAK_BAGIAN_BAWAH, JUDUL_BAGIAN, WADAH } from "@/komponen/tata-letak/kelas";
 import { infoMuseum } from "@/konten/museum";
 import { teks } from "@/teks/id";
 
@@ -7,7 +7,7 @@ import { teks } from "@/teks/id";
 export function KoleksiUnggulan() {
   const [utama, ...lainnya] = infoMuseum.koleksiUnggulan;
   return (
-    <section id="koleksi-unggulan" aria-labelledby="judul-koleksi-unggulan" className={`${WADAH} ${JARAK_BAGIAN}`}>
+    <section id="koleksi-unggulan" aria-labelledby="judul-koleksi-unggulan" className={`${WADAH} ${JARAK_BAGIAN_BAWAH}`}>
       <h2 id="judul-koleksi-unggulan" className={JUDUL_BAGIAN}>
         {teks.beranda.koleksiUnggulan}
       </h2>

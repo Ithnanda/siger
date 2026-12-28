@@ -6,5 +6,8 @@ export const WADAH = "w-full px-[16px] sm:px-[32px] lg:px-[max(32px,calc((100%-7
 // Jarak antarbagian: HP 48, tablet 64, web 96.
 export const JARAK_BAGIAN = "py-12 sm:py-16 lg:py-24";
 
+// Untuk bagian yang menyusul bagian berlatar sama: jarak atasnya sudah diberi jarak bawah bagian sebelumnya.
+export const JARAK_BAGIAN_BAWAH = "pb-12 sm:pb-16 lg:pb-24";
+
 export const JUDUL_BAGIAN = "font-judul text-judul-2";
 export const JUDUL_KARTU = "font-judul text-judul-3";

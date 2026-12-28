@@ -3,7 +3,7 @@ import { InfoKunjungan } from "@/komponen/InfoKunjungan";
 import { Ceruk } from "@/komponen/KartuCeruk";
 import { GarisBerlian } from "@/komponen/motif/GarisBerlian";
 import { PembukaBeratap } from "@/komponen/PembukaBeratap";
-import { JARAK_BAGIAN, JUDUL_BAGIAN, JUDUL_KARTU, WADAH } from "@/komponen/tata-letak/kelas";
+import { JARAK_BAGIAN, JARAK_BAGIAN_BAWAH, JUDUL_BAGIAN, JUDUL_KARTU, WADAH } from "@/komponen/tata-letak/kelas";
 import { infoMuseum } from "@/konten/museum";
 import { teks } from "@/teks/id";
 
@@ -35,7 +35,7 @@ function Kisah() {
 
 function RuangPamer() {
   return (
-    <section aria-labelledby="judul-ruang-pamer-museum" className={`${WADAH} pb-12 sm:pb-16 lg:pb-24 ${DUA_KOLOM}`}>
+    <section aria-labelledby="judul-ruang-pamer-museum" className={`${WADAH} ${JARAK_BAGIAN_BAWAH} ${DUA_KOLOM}`}>
       <div>
         <h2 id="judul-ruang-pamer-museum" className={JUDUL_BAGIAN}>
           {teks.museum.ruangPamer}
@@ -57,7 +57,7 @@ function RuangPamer() {
 
 function RencanaDanAkses() {
   return (
-    <div className={`${WADAH} pb-12 sm:pb-16 lg:pb-24 grid gap-12 lg:grid-cols-[minmax(0,1fr)_32.5rem] lg:items-start lg:gap-20`}>
+    <div className={`${WADAH} ${JARAK_BAGIAN_BAWAH} grid gap-12 lg:grid-cols-[minmax(0,1fr)_32.5rem] lg:items-start lg:gap-20`}>
       <section aria-labelledby="judul-rencanakan" className="flex flex-col gap-2">
         <h2 id="judul-rencanakan" className={JUDUL_BAGIAN}>
           {teks.museum.rencanakan}
