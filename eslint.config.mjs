@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skill pihak ketiga yang dipasang lokal (tidak masuk git), bukan kode aplikasi.
+    ".claude/skills/**",
   ]),
 ]);
 
