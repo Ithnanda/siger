@@ -116,13 +116,42 @@ html[data-ukuran="200"] {
   font-size: 200%;
 }
 
+/* Layar pendek: di bawah 1024 px nav bawah (4.5rem, ikut membesar dengan tombol Aa) hanya menempel bila
+   tingginya paling banyak seperempat tinggi layar. Bila lebih, nav pindah ke kepala halaman dan ikut tergulir.
+   Batasnya 4 x 4.5 = 18 em dikali ukuran huruf Aa. Em di media query mengikuti ukuran huruf bawaan browser,
+   sama dengan dasar persen di <html>, jadi batas ini tetap benar bila pengunjung mengubah ukuran huruf browser. */
+@custom-variant layar-pendek {
+  @media (width < 64rem) and (height < 18em) {
+    &:where(:root:not([data-ukuran]), :root:not([data-ukuran]) *, [data-ukuran="100"], [data-ukuran="100"] *) {
+      @slot;
+    }
+  }
+  @media (width < 64rem) and (height < 22.5em) {
+    &:where([data-ukuran="125"], [data-ukuran="125"] *) {
+      @slot;
+    }
+  }
+  @media (width < 64rem) and (height < 27em) {
+    &:where([data-ukuran="150"], [data-ukuran="150"] *) {
+      @slot;
+    }
+  }
+  @media (width < 64rem) and (height < 36em) {
+    &:where([data-ukuran="200"], [data-ukuran="200"] *) {
+      @slot;
+    }
+  }
+}
+
 /* Nav bawah menempel di HP: elemen yang difokus keyboard digulir keluar dari baliknya. */
 html {
   scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
-}
 
-@media (width >= 64rem) {
-  html {
+  @variant lg {
+    scroll-padding-bottom: 0;
+  }
+
+  @variant layar-pendek {
     scroll-padding-bottom: 0;
   }
 }

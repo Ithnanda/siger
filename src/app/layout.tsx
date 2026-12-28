@@ -21,8 +21,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/tema-awal.js" nonce={nonce} />
       </head>
-      {/* Padding bawah setinggi nav bawah supaya isi terakhir tidak tertutup di HP. */}
-      <body className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+      {/* Padding bawah setinggi nav bawah supaya isi terakhir tidak tertutup di HP (tanpa nav bawah di layar pendek). */}
+      <body className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 layar-pendek:pb-0">
         <KepalaHalaman />
         {children}
         <KakiHalaman />

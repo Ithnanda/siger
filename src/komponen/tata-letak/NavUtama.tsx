@@ -12,16 +12,17 @@ const TUJUAN: { href: string; ikon: NamaIkon; labelHp: string; labelWeb: string 
 ];
 
 // Di bawah 1024 px menempel di bawah layar (tinggi 4.5rem, ikut membesar dengan tombol Aa);
-// mulai 1024 px berada di kepala halaman tanpa ikon.
+// mulai 1024 px berada di kepala halaman tanpa ikon. Di layar pendek, saat nav bawah akan memakan lebih dari
+// seperempat tinggi layar, nav menjadi baris biasa di kepala halaman dengan ikon di samping label.
 export function NavUtama({ className = "" }: { className?: string }) {
   const jalur = usePathname();
 
   return (
     <nav
       aria-label={teks.nav.label}
-      className={`fixed inset-x-0 bottom-0 z-10 border-t border-ornamen bg-latar pb-[env(safe-area-inset-bottom)] lg:static lg:border-0 lg:bg-transparent lg:pb-0 ${className}`}
+      className={`fixed inset-x-0 bottom-0 z-10 border-t border-ornamen bg-latar pb-[env(safe-area-inset-bottom)] lg:static lg:border-0 lg:bg-transparent lg:pb-0 layar-pendek:static layar-pendek:pb-0 ${className}`}
     >
-      <ul className="mx-auto flex h-[4.5rem] max-w-isi lg:gap-2">
+      <ul className="mx-auto flex h-[4.5rem] max-w-isi lg:gap-2 layar-pendek:h-auto">
         {TUJUAN.map((t) => {
           const aktif = jalur === t.href;
           return (
@@ -29,7 +30,7 @@ export function NavUtama({ className = "" }: { className?: string }) {
               <Link
                 href={t.href}
                 aria-current={aktif ? "page" : undefined}
-                className={`relative flex h-full flex-col items-center justify-center gap-1 px-2 text-kecil hover:underline lg:flex-row lg:px-4 lg:text-isi ${
+                className={`relative flex h-full flex-col items-center justify-center gap-1 px-2 text-kecil hover:underline lg:flex-row lg:px-4 lg:text-isi layar-pendek:min-h-12 layar-pendek:flex-row layar-pendek:gap-2 ${
                   aktif ? "font-bold text-teks" : "text-teks-2"
                 }`}
               >
