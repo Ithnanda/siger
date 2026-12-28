@@ -84,6 +84,11 @@ export const teks = {
     keterangan: "Alamat ini tidak ada di SIGER. Mungkin kode QR-nya sudah lama atau alamatnya salah ketik.",
     keBeranda: "Kembali ke Beranda",
   },
+  kartuKoleksi: {
+    unggulan: "Unggulan",
+    fotoBesar: "[Foto koleksi]",
+    fotoKecil: "[Foto]",
+  },
   infoKunjungan: {
     jamBuka: "Jam buka",
     hargaTiket: "Harga tiket",

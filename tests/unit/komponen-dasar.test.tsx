@@ -7,6 +7,7 @@ import { GarisBerlian } from "@/komponen/motif/GarisBerlian";
 import { LengkungEmas } from "@/komponen/motif/LengkungEmas";
 import { SiluetAtap } from "@/komponen/motif/SiluetAtap";
 import { kelasTombol } from "@/komponen/tombol";
+import { teks } from "@/teks/id";
 
 const SEMUA_IKON: NamaIkon[] = ["beranda", "museum", "qr", "jam", "tiket", "lokasi"];
 
@@ -64,6 +65,19 @@ describe("KartuCeruk", () => {
     expect(screen.queryByText("Unggulan")).not.toBeInTheDocument();
     expect(container.querySelector("a")).toBeNull();
     expect(container.querySelector("article")).not.toBeNull();
+  });
+
+  // F8 menerjemahkan dengan mengganti teks/id.ts, jadi tidak boleh ada salinan yang ditulis langsung di komponen.
+  test("pita dan penanda foto diambil dari teks antarmuka", () => {
+    render(
+      <>
+        <KartuCeruk nama="A" ruang="B" ukuran="besar" unggulan />
+        <KartuCeruk nama="C" ruang="D" ukuran="kecil" />
+      </>,
+    );
+    expect(screen.getByText(teks.kartuKoleksi.unggulan)).toBeInTheDocument();
+    expect(screen.getByText(teks.kartuKoleksi.fotoBesar)).toBeInTheDocument();
+    expect(screen.getByText(teks.kartuKoleksi.fotoKecil)).toBeInTheDocument();
   });
 });
 

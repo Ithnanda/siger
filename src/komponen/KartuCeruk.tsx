@@ -1,3 +1,5 @@
+import { teks } from "@/teks/id";
+
 // Kartu koleksi dengan foto di dalam ceruk melengkung (guci di ceruk pada logo, dokumen 06 bagian 7).
 // Belum berupa tautan: halaman artefak datang di F4.
 
@@ -38,11 +40,11 @@ export function KartuCeruk({
   const tata = TATA[ukuran];
   return (
     <article className={tata.kartu}>
-      <Ceruk label={ukuran === "besar" ? "[Foto koleksi]" : "[Foto]"} className={tata.ceruk} />
+      <Ceruk label={ukuran === "besar" ? teks.kartuKoleksi.fotoBesar : teks.kartuKoleksi.fotoKecil} className={tata.ceruk} />
       <div className="flex min-w-0 flex-col gap-1">
         {unggulan && (
           <p className="self-start rounded-sm bg-pita px-2 font-judul text-kecil tracking-[0.08em] text-sorot-teks [font-variant-caps:small-caps]">
-            Unggulan
+            {teks.kartuKoleksi.unggulan}
           </p>
         )}
         <h3 className="font-judul text-judul-3">{nama}</h3>
