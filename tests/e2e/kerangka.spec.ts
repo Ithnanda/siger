@@ -17,7 +17,7 @@ test("Escape membatalkan pratinjau dan mengembalikan fokus ke tombol Aa", async 
   const dialog = page.getByRole("dialog", { name: "Atur tampilan" });
   await expect(dialog).toBeVisible();
 
-  await dialog.getByRole("radio", { name: "Malam, untuk ruang redup" }).check();
+  await dialog.getByRole("radio", { name: "Redup, untuk ruang gelap" }).check();
   await expect(page.locator("html")).toHaveAttribute("data-tema", "malam");
 
   await page.keyboard.press("Escape");
@@ -94,4 +94,23 @@ test("mengganti tema ke Redup memuat logo versi terang", async ({ page }) => {
   await expect(logo).toHaveCount(1);
   await expect(logo).toHaveAttribute("src", /kata-terang/);
   await expect.poll(() => logo.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+});
+
+test("warna yang disimpan berlaku setelah halaman dimuat ulang", async ({ page }) => {
+  await tombolAa(page).click();
+  const dialog = page.getByRole("dialog", { name: "Atur tampilan" });
+  await dialog.getByRole("radio", { name: "Biru Teluk" }).check();
+  await dialog.getByRole("button", { name: "Simpan" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-warna", "biru");
+  await expect(page.locator(".bg-aksi:visible")).toHaveCSS("background-color", "rgb(31, 95, 139)");
+});
+
+test("catatan warna hanya terlihat di tema Kontras tinggi", async ({ page }) => {
+  await tombolAa(page).click();
+  const dialog = page.getByRole("dialog", { name: "Atur tampilan" });
+  const catatan = dialog.getByText("Di tema Kontras tinggi, warna aksen selalu emas.");
+  await expect(catatan).toBeHidden();
+  await dialog.getByRole("radio", { name: "Kontras tinggi" }).check();
+  await expect(catatan).toBeVisible();
 });

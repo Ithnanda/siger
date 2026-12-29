@@ -31,22 +31,26 @@ test("tombol Aa terlihat sebagai Aa dan bernama Atur tampilan", () => {
   expect(tombol).toHaveAttribute("aria-haspopup", "dialog");
 });
 
-test("panel berisi pilihan tema dan ukuran huruf", async () => {
+test("panel berisi empat kelompok pilihan dengan pilihan sekarang tercentang", async () => {
   const { dialog } = await bukaPanel();
-  const tema = within(dialog).getByRole("group", { name: "Tema" });
-  const ukuran = within(dialog).getByRole("group", { name: "Ukuran huruf" });
-  expect(within(tema).getAllByRole("radio").map((r) => r.closest("label")?.textContent)).toEqual([
-    "Gading, untuk ruang terang",
-    "Malam, untuk ruang redup",
-    "Kontras tinggi",
-  ]);
-  expect(within(ukuran).getAllByRole("radio").map((r) => r.closest("label")?.textContent)).toEqual([
-    "100%",
-    "125%",
-    "150%",
-    "200%",
-  ]);
-  expect(within(tema).getByRole("radio", { name: "Gading, untuk ruang terang" })).toBeChecked();
+  const KELOMPOK = {
+    Tema: ["Terang", "Redup, untuk ruang gelap", "Kontras tinggi"],
+    Warna: ["Emas", "Merah Tapis", "Hijau Hutan", "Biru Teluk"],
+    "Ukuran huruf": ["100%", "125%", "150%", "200%"],
+    Gerak: ["Biasa", "Kurangi"],
+  };
+  for (const [nama, pilihan] of Object.entries(KELOMPOK)) {
+    const kelompok = within(within(dialog).getByRole("group", { name: nama }));
+    expect(kelompok.getAllByRole("radio")).toEqual(pilihan.map((name) => kelompok.getByRole("radio", { name })));
+    expect(kelompok.getByRole("radio", { name: pilihan[0] })).toBeChecked();
+  }
+});
+
+test("memilih Hijau Hutan dan Kurangi langsung berlaku", async () => {
+  const { pengguna, dialog } = await bukaPanel();
+  await pengguna.click(within(dialog).getByRole("radio", { name: "Hijau Hutan" }));
+  await pengguna.click(within(dialog).getByRole("radio", { name: "Kurangi" }));
+  expect({ ...html.dataset }).toMatchObject({ warna: "hijau", gerak: "kurangi" });
 });
 
 test("memilih Kontras tinggi langsung mengubah tampilan", async () => {
@@ -66,7 +70,9 @@ test("Simpan menulis ke perangkat dan menutup panel", async () => {
 
 test("Batal mengembalikan tampilan sebelum panel dibuka tanpa menyimpan", async () => {
   const { pengguna, dialog } = await bukaPanel();
-  await pengguna.click(within(dialog).getByRole("radio", { name: "Malam, untuk ruang redup" }));
+  await pengguna.click(within(dialog).getByRole("radio", { name: "Redup, untuk ruang gelap" }));
+  await pengguna.click(within(dialog).getByRole("radio", { name: "Biru Teluk" }));
+  await pengguna.click(within(dialog).getByRole("radio", { name: "Kurangi" }));
   await pengguna.click(within(dialog).getByRole("radio", { name: "150%" }));
   await pengguna.click(within(dialog).getByRole("button", { name: "Batal" }));
   expect({ ...html.dataset }).toEqual({ tema: "gading", ukuran: "100", warna: "emas", gerak: "biasa" });
