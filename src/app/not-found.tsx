@@ -1,17 +1,18 @@
 import Link from "next/link";
+import { IsiHalaman } from "@/komponen/tata-letak/IsiHalaman";
 import { JUDUL_BAGIAN, WADAH } from "@/komponen/tata-letak/kelas";
 import { kelasTombol } from "@/komponen/tombol";
 import { teks } from "@/teks/id";
 
 export default function TidakDitemukan() {
   return (
-    <main id="isi" className={`${WADAH} flex flex-col items-start gap-4 pt-10 lg:pt-24`}>
+    <IsiHalaman className={`${WADAH} flex flex-col items-start gap-4 pt-10 lg:pt-24`}>
       <p className="font-judul text-judul-1 text-aksen-teks">{teks.tidakDitemukan.kode}</p>
       <h1 className={JUDUL_BAGIAN}>{teks.tidakDitemukan.judul}</h1>
       <p className="max-w-cerita text-teks-2">{teks.tidakDitemukan.keterangan}</p>
       <Link href="/" className={`${kelasTombol("utama")} mt-4`}>
         {teks.tidakDitemukan.keBeranda}
       </Link>
-    </main>
+    </IsiHalaman>
   );
 }

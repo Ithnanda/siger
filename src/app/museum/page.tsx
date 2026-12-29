@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Ikon } from "@/komponen/ikon/Ikon";
 import { InfoKunjungan } from "@/komponen/InfoKunjungan";
 import { TempatFoto } from "@/komponen/TempatFoto";
+import { IsiHalaman } from "@/komponen/tata-letak/IsiHalaman";
 import { JARAK_BAGIAN, JUDUL_BAGIAN, JUDUL_KARTU, SAPAAN, WADAH } from "@/komponen/tata-letak/kelas";
 import { infoMuseum } from "@/konten/museum";
 import { teks } from "@/teks/id";
@@ -97,11 +98,11 @@ function RencanaDanAkses() {
 
 export default function TentangMuseum() {
   return (
-    <main id="isi">
+    <IsiHalaman>
       <Pembuka />
       <Kisah />
       <RuangPamer />
       <RencanaDanAkses />
-    </main>
+    </IsiHalaman>
   );
 }

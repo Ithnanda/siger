@@ -14,13 +14,14 @@ const TUJUAN: { href: string; ikon: NamaIkon; labelHp: string; labelWeb: string 
 // Di bawah 1024 px menempel di bawah layar (tinggi 4.5rem, ikut membesar dengan tombol Aa);
 // mulai 1024 px berada di kepala halaman tanpa ikon. Di layar pendek, saat nav bawah akan memakan lebih dari
 // seperempat tinggi layar, nav menjadi baris biasa di kepala halaman dengan ikon di samping label.
+// Nama transisinya sendiri membuat nav tetap di atas isi halaman selama transisi berjalan.
 export function NavUtama({ className = "" }: { className?: string }) {
   const jalur = usePathname();
 
   return (
     <nav
       aria-label={teks.nav.label}
-      className={`fixed inset-x-0 bottom-0 z-10 bg-latar pb-[env(safe-area-inset-bottom)] shadow-nav lg:static lg:pb-0 lg:shadow-none layar-pendek:static layar-pendek:pb-0 layar-pendek:shadow-none kontras:border-t-3 kontras:border-teks lg:kontras:border-t-0 ${className}`}
+      className={`[view-transition-name:nav-utama] fixed inset-x-0 bottom-0 z-10 bg-latar pb-[env(safe-area-inset-bottom)] shadow-nav lg:static lg:pb-0 lg:shadow-none layar-pendek:static layar-pendek:pb-0 layar-pendek:shadow-none kontras:border-t-3 kontras:border-teks lg:kontras:border-t-0 ${className}`}
     >
       <ul className="mx-auto flex h-[4.5rem] max-w-isi lg:gap-2 layar-pendek:h-auto">
         {TUJUAN.map((t) => {

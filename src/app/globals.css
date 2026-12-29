@@ -251,6 +251,32 @@ html {
   }
 }
 
+@keyframes halaman-masuk {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes halaman-keluar {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Pindah halaman: isi lama memudar, isi baru naik sedikit. Kepala dan kaki halaman tidak ikut bergerak. */
+::view-transition-old(.halaman-keluar) {
+  animation: halaman-keluar 150ms ease-in both;
+}
+
+::view-transition-new(.halaman-masuk) {
+  animation: halaman-masuk 220ms var(--ease-mudah) both;
+}
+
+[data-pindah] .masuk {
+  animation: none;
+}
+
 @utility masuk {
   animation: muncul 520ms var(--ease-mudah) both;
   animation-delay: calc(300ms + var(--jeda, 0) * 80ms);
@@ -291,6 +317,20 @@ html:has(:target) {
     animation: none !important;
     transition: none !important;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html[data-gerak="kurangi"]::view-transition-group(*),
+html[data-gerak="kurangi"]::view-transition-image-pair(*),
+html[data-gerak="kurangi"]::view-transition-old(*),
+html[data-gerak="kurangi"]::view-transition-new(*) {
+  animation: none !important;
 }
 
 html[data-gerak="kurangi"] {
