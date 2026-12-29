@@ -55,7 +55,7 @@ function RuangPamer() {
       </div>
       {/* Belum berupa tautan: daftar koleksi per ruang datang di F4. role="list": Safari menghapus makna daftar
           bila list-style none; nomornya hiasan karena urutan sudah dibacakan dari <ol>. */}
-      <ol  className="mt-7 grid gap-x-10 gap-y-7 lg:mt-0 lg:grid-cols-2">
+      <ol role="list" className="mt-7 grid gap-x-10 gap-y-7 lg:mt-0 lg:grid-cols-2">
         {infoMuseum.ruangPamer.map((ruang, i) => (
           <li key={`${ruang.nama}-${i}`} className="gulir flex items-baseline gap-4">
             <span aria-hidden="true" className="shrink-0 font-judul text-[2.25rem] leading-none text-aksen-teks">
