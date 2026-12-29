@@ -1,39 +1,39 @@
 import Link from "next/link";
-import { Ceruk } from "@/komponen/KartuCeruk";
-import { PembukaBeratap } from "@/komponen/PembukaBeratap";
+import { FotoPembuka } from "@/komponen/FotoPembuka";
+import { Ikon } from "@/komponen/ikon/Ikon";
+import { SAPAAN, WADAH } from "@/komponen/tata-letak/kelas";
 import { kelasTombol } from "@/komponen/tombol";
 import { infoMuseum } from "@/konten/museum";
 import { teks } from "@/teks/id";
 
-// Satu-satunya tombol emas di Beranda.
+// Satu-satunya tombol utama di Beranda. Teks lebih dulu, supaya terbaca sebelum foto selesai dimuat.
 export function Pembuka() {
   return (
-    <PembukaBeratap
-      idJudul="judul-beranda"
-      lebarSamping="30rem"
-      samping={
-        <figure>
-          <Ceruk label={teks.beranda.fotoPembuka} className="h-[27.5rem] px-12" />
-          <figcaption className="mt-3 text-kecil text-teks-2">{teks.beranda.keteranganFotoPembuka}</figcaption>
-        </figure>
-      }
+    <section
+      aria-labelledby="judul-beranda"
+      className={`${WADAH} pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-center lg:gap-24 lg:pt-14`}
     >
-      <p className="font-semibold text-aksen-teks">{infoMuseum.sapaan}</p>
-      <h1 id="judul-beranda" className="font-judul text-judul-1">
-        {teks.beranda.judul}
-      </h1>
-      <p className="max-w-[600px] text-teks-2">{infoMuseum.pengantarBeranda}</p>
-      <div className="mt-2 flex flex-wrap gap-3">
-        <a href="#koleksi-unggulan" className={`${kelasTombol("utama")} w-full sm:w-auto`}>
-          {teks.beranda.keKoleksiUnggulan}
-        </a>
-        {/* Pembungkus karena kelas tombol sudah memakai inline-flex, yang mengalahkan hidden. */}
-        <div className="hidden lg:block">
-          <Link href="/museum" className={kelasTombol("kedua")}>
-            {teks.beranda.keTentangMuseum}
-          </Link>
+      <div className="flex flex-col gap-4 lg:gap-5">
+        <p className={`${SAPAAN} masuk jeda-0`}>{infoMuseum.sapaan}</p>
+        <h1 id="judul-beranda" className="masuk jeda-1 font-judul text-judul-1 text-balance">
+          {teks.beranda.judul}
+        </h1>
+        <p className="masuk jeda-2 max-w-[34ch] text-teks-2">{infoMuseum.pengantarBeranda}</p>
+        <div className="masuk jeda-3 mt-2 flex flex-wrap gap-3">
+          {/* Panah ke bawah: tombol ini menggulir halaman, bukan membuka halaman lain. */}
+          <a href="#koleksi-unggulan" className={kelasTombol("utama")}>
+            {teks.beranda.keKoleksiUnggulan}
+            <Ikon nama="panahBawah" className="size-5 shrink-0" />
+          </a>
+          {/* Pembungkus karena kelas tombol sudah memakai inline-flex, yang mengalahkan hidden. */}
+          <div className="hidden lg:block">
+            <Link href="/museum" className={kelasTombol("kedua")}>
+              {teks.beranda.keTentangMuseum}
+            </Link>
+          </div>
         </div>
       </div>
-    </PembukaBeratap>
+      <FotoPembuka className="masuk jeda-4 mt-10 lg:mt-0" />
+    </section>
   );
 }

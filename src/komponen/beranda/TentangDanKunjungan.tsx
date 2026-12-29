@@ -1,25 +1,27 @@
 import Link from "next/link";
+import { Ikon } from "@/komponen/ikon/Ikon";
 import { InfoKunjungan } from "@/komponen/InfoKunjungan";
-import { Ceruk } from "@/komponen/KartuCeruk";
 import { JARAK_BAGIAN, JUDUL_BAGIAN, WADAH } from "@/komponen/tata-letak/kelas";
-import { kelasTombol } from "@/komponen/tombol";
 import { infoMuseum } from "@/konten/museum";
 import { teks } from "@/teks/id";
 
 export function TentangDanKunjungan() {
   return (
-    <div className={`${WADAH} ${JARAK_BAGIAN} grid gap-12 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-16`}>
-      <section aria-labelledby="judul-tentang" className="flex flex-col gap-6">
+    <div className={`${WADAH} ${JARAK_BAGIAN} grid gap-16 lg:grid-cols-2 lg:gap-24`}>
+      <section aria-labelledby="judul-tentang" className="gulir flex flex-col items-start gap-4">
         <h2 id="judul-tentang" className={JUDUL_BAGIAN}>
           {teks.beranda.tentang}
         </h2>
-        <Ceruk label={teks.beranda.fotoGedung} className="h-[13.5rem] px-8 lg:h-[20rem]" />
-        <p className="max-w-cerita">{infoMuseum.ringkasanTentang}</p>
-        <Link href="/museum" className={`${kelasTombol("kedua")} self-start`}>
+        <p className="max-w-[46ch]">{infoMuseum.ringkasanTentang}</p>
+        <Link
+          href="/museum"
+          className="group inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-aksen-teks decoration-2 underline-offset-[0.3em]"
+        >
           {teks.beranda.bacaTentang}
+          <Ikon nama="panahKanan" className="size-5 shrink-0 transition-[translate] duration-200 ease-mudah group-hover:translate-x-1" />
         </Link>
       </section>
-      <section aria-labelledby="judul-sebelum-berangkat" className="flex flex-col gap-2">
+      <section aria-labelledby="judul-sebelum-berangkat" className="gulir flex flex-col gap-6">
         <h2 id="judul-sebelum-berangkat" className={JUDUL_BAGIAN}>
           {teks.beranda.sebelumBerangkat}
         </h2>
