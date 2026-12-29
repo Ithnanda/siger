@@ -1,56 +1,42 @@
 @import "tailwindcss";
 
-/* Token dari docs/teknis/06-sistem-desain-visual.md bagian 2, 3.3, 5, 5.1, 6, 9. */
-@theme {
-  /* Palet inti dari logo */
-  --color-gading: #fff7e5;
-  --color-tinta: #42180a;
-  --color-cokelat: #815e54;
-  --color-emas: #ffde59;
-  --color-salem: #ffc687;
-  --color-emas-tua: #cda548;
+@theme static {
+  /* Tema Terang dengan palet Emas. Tema dan palet lain menimpa token ini di bawah. */
+  --color-latar: #fbf8f3;
+  --color-permukaan: #f2ece3;
+  --color-teks: #1f1611;
+  --color-teks-2: #5e5048;
+  --color-garis: #e3dace;
+  --color-aksi: #e9a23b;
+  --color-aksi-teks: #1f1611;
+  --color-aksi-tekan: #d8912a;
+  --color-aksen-teks: #8a5300;
+  --color-sorot: #fbebd0;
+  --color-sorot-teks: #1f1611;
+  --color-bahaya-teks: #9a3412;
 
-  /* Turunan */
-  --color-gading-2: #fbefd6;
-  --color-garis-halus: #e9dcc0;
-  --color-emas-teks: #7a5a12;
-  --color-bahaya: #9a3412;
-  --color-sukses: #2f6b3a;
-  --color-info: #1f5f8b;
-  --color-malam: #2a0f06;
-
-  /* Peran semantik (tema Gading): komponen memakai ini, bukan palet langsung */
-  --color-latar: var(--color-gading);
-  --color-permukaan: var(--color-gading-2);
-  --color-teks: var(--color-tinta);
-  --color-teks-2: var(--color-cokelat);
-  --color-aksi: var(--color-emas);
-  --color-aksi-tekan: #f5d140;
-  --color-aksi-teks: var(--color-tinta);
-  --color-sorot: var(--color-salem);
-  --color-sorot-teks: var(--color-tinta);
-  --color-pita: var(--color-emas-tua);
-  --color-aksen-teks: var(--color-emas-teks);
-  --color-bahaya-teks: var(--color-bahaya);
-  --color-ornamen: var(--color-emas-tua);
-  --color-fokus: var(--color-tinta);
-
-  --font-judul: var(--font-fraunces), "Georgia", serif;
+  --font-judul: var(--font-instrument), "Georgia", serif;
   --font-isi: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
 
-  --text-judul-1: clamp(2.25rem, 1.76rem + 2.17vw, 3.5rem);
-  --text-judul-1--line-height: 1.15;
-  --text-judul-2: clamp(1.625rem, 1.38rem + 1.09vw, 2.25rem);
-  --text-judul-2--line-height: 1.25;
-  --text-judul-3: clamp(1.25rem, 1.15rem + 0.43vw, 1.5rem);
+  --text-judul-1: clamp(2.75rem, 2.083rem + 2.963vw, 4.75rem);
+  --text-judul-1--line-height: 1.02;
+  --text-judul-2: clamp(1.875rem, 1.583rem + 1.296vw, 2.75rem);
+  --text-judul-2--line-height: 1.12;
+  --text-judul-3: clamp(1.25rem, 1.167rem + 0.37vw, 1.5rem);
   --text-judul-3--line-height: 1.3;
   --text-isi: 1.125rem;
-  --text-isi--line-height: 1.65;
+  --text-isi--line-height: 1.6;
   --text-kecil: 1rem;
   --text-kecil--line-height: 1.5;
 
-  --radius-tombol: 0.875rem;
-  --radius-petak: 1rem;
+  --radius-foto: 24px;
+  --radius-blok: 20px;
+  --radius-pilihan: 16px;
+
+  --shadow-nav: 0 -6px 24px rgb(31 22 17 / 0.08);
+  --shadow-panel: 0 24px 48px -12px rgb(31 22 17 / 0.35);
+
+  --ease-mudah: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --breakpoint-sm: 37.5rem;
   --breakpoint-lg: 64rem;
@@ -62,39 +48,96 @@
 @media (width >= 64rem) {
   :root {
     --text-isi: 1.25rem;
-    --text-isi--line-height: 1.6;
   }
 }
 
-/* Tema Malam, juga untuk bagian gelap (pembuka beratap) di tema mana pun kecuali Kontras. */
-[data-tema="malam"],
+/* Tema Redup, juga untuk bagian yang selalu gelap (kaki halaman, sampul animasi). */
+:root[data-tema="malam"],
 :root:not([data-tema="kontras"]) [data-permukaan="gelap"] {
-  --color-latar: var(--color-malam);
-  --color-permukaan: var(--color-tinta);
-  --color-teks: var(--color-gading);
-  --color-teks-2: var(--color-garis-halus);
-  --color-aksen-teks: var(--color-emas);
-  --color-bahaya-teks: var(--color-salem);
-  --color-fokus: var(--color-emas);
+  --color-latar: #15110e;
+  --color-permukaan: #231d18;
+  --color-teks: #f5efe7;
+  --color-teks-2: #c4b8ac;
+  --color-garis: #3a312a;
+  --color-aksi: #f2b551;
+  --color-aksi-tekan: #f6c673;
+  --color-aksen-teks: #f2b551;
+  --color-sorot: #3a2a14;
+  --color-sorot-teks: #f5efe7;
+  --color-bahaya-teks: #ffc687;
 }
 
-/* Kontras Tinggi berlaku juga di dalam bagian gelap. */
-[data-tema="kontras"],
-[data-tema="kontras"] [data-permukaan="gelap"] {
-  --color-latar: #000;
-  --color-permukaan: #000;
-  --color-teks: var(--color-gading);
-  --color-teks-2: var(--color-gading);
-  --color-aksi-teks: #000;
-  --color-sorot-teks: #000;
-  --color-pita: var(--color-emas);
-  --color-aksen-teks: var(--color-emas);
-  --color-bahaya-teks: var(--color-salem);
-  --color-ornamen: transparent;
-  --color-fokus: var(--color-emas);
+/* Palet pilihan pengunjung (panel Aa). Hanya warna aksen yang berubah; Emas adalah bawaan di atas. */
+:root[data-warna="merah"] {
+  --color-aksi: #9b2c2c;
+  --color-aksi-teks: #ffffff;
+  --color-aksi-tekan: #832222;
+  --color-aksen-teks: #9b2c2c;
+  --color-sorot: #f8e1dd;
 }
 
-/* Dokumen 06 bagian 4: di Kontras Tinggi semua tautan bergaris bawah dan tombol bergaris tepi 3 px. */
+:root[data-tema="malam"][data-warna="merah"],
+:root:not([data-tema="kontras"])[data-warna="merah"] [data-permukaan="gelap"] {
+  --color-aksi: #f08c7e;
+  --color-aksi-teks: #1f1611;
+  --color-aksi-tekan: #f4a397;
+  --color-aksen-teks: #f4a194;
+  --color-sorot: #3d201c;
+}
+
+:root[data-warna="hijau"] {
+  --color-aksi: #2e6b4e;
+  --color-aksi-teks: #ffffff;
+  --color-aksi-tekan: #245a41;
+  --color-aksen-teks: #2e6b4e;
+  --color-sorot: #ddeee3;
+}
+
+:root[data-tema="malam"][data-warna="hijau"],
+:root:not([data-tema="kontras"])[data-warna="hijau"] [data-permukaan="gelap"] {
+  --color-aksi: #7fc8a2;
+  --color-aksi-teks: #1f1611;
+  --color-aksi-tekan: #98d5b4;
+  --color-aksen-teks: #8fd3af;
+  --color-sorot: #1b3328;
+}
+
+:root[data-warna="biru"] {
+  --color-aksi: #1f5f8b;
+  --color-aksi-teks: #ffffff;
+  --color-aksi-tekan: #184e73;
+  --color-aksen-teks: #1f5f8b;
+  --color-sorot: #dceaf4;
+}
+
+:root[data-tema="malam"][data-warna="biru"],
+:root:not([data-tema="kontras"])[data-warna="biru"] [data-permukaan="gelap"] {
+  --color-aksi: #82bde6;
+  --color-aksi-teks: #1f1611;
+  --color-aksi-tekan: #9ccbec;
+  --color-aksen-teks: #93c7ec;
+  --color-sorot: #1a2c3a;
+}
+
+/* Kontras Tinggi mengabaikan palet dan berlaku juga di bagian gelap. Harus tetap paling akhir. */
+:root[data-tema="kontras"],
+:root[data-tema="kontras"] [data-permukaan="gelap"] {
+  --color-latar: #000000;
+  --color-permukaan: #000000;
+  --color-teks: #fff7e5;
+  --color-teks-2: #fff7e5;
+  --color-garis: #fff7e5;
+  --color-aksi: #ffde59;
+  --color-aksi-teks: #000000;
+  --color-aksi-tekan: #ffe680;
+  --color-aksen-teks: #ffde59;
+  --color-sorot: #000000;
+  --color-sorot-teks: #fff7e5;
+  --color-bahaya-teks: #ffc687;
+  --shadow-nav: none;
+  --shadow-panel: none;
+}
+
 [data-tema="kontras"] a[href] {
   text-decoration-line: underline;
   text-underline-offset: 0.2em;
@@ -115,6 +158,10 @@ html[data-ukuran="150"] {
 html[data-ukuran="200"] {
   font-size: 200%;
 }
+
+@custom-variant kontras (&:where([data-tema="kontras"] *));
+@custom-variant tema-gelap (&:where([data-tema="malam"] *, [data-tema="kontras"] *));
+@custom-variant huruf-besar (&:where([data-ukuran="150"] *, [data-ukuran="200"] *));
 
 /* Layar pendek: di bawah 1024 px nav bawah (4.5rem, ikut membesar dengan tombol Aa) hanya menempel bila
    tingginya paling banyak seperempat tinggi layar. Bila lebih, nav pindah ke kepala halaman dan ikut tergulir.
@@ -157,12 +204,105 @@ html {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-fokus);
+  outline: 3px solid var(--color-teks);
   outline-offset: 3px;
 }
 
-@utility rounded-ceruk {
-  border-radius: 999px 999px var(--radius-petak) var(--radius-petak);
+/* Gerak. Isi hanya disembunyikan di keyframes `from`, jadi tanpa animasi semuanya tetap terlihat. */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes ungkap {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes pil {
+  from {
+    opacity: 0;
+    scale: 0.3 1;
+  }
+}
+
+@keyframes naik {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes tumbuh {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes pudar {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility masuk {
+  animation: muncul 520ms var(--ease-mudah) both;
+  animation-delay: calc(300ms + var(--jeda, 0) * 80ms);
+}
+
+@utility jeda-* {
+  --jeda: --value(integer);
+}
+
+@utility ungkap {
+  animation: ungkap 800ms var(--ease-mudah) 150ms both;
+}
+
+/* Rentangnya jarak tetap, bukan persen: bagian yang lebih tinggi dari layar tidak boleh lama samar saat dibaca. */
+@utility gulir {
+  @supports (animation-timeline: view()) {
+    animation: muncul linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 140px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Permintaan HP selalu menang atas pilihan Biasa di panel Aa. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-gerak="kurangi"] {
+  scroll-behavior: auto;
+
+  &,
+  & *,
+  & ::before,
+  & ::after,
+  & ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @layer base {
@@ -170,6 +310,7 @@ html {
   button,
   summary,
   label[for],
+  label:has(input),
   [role="button"] {
     cursor: pointer;
   }

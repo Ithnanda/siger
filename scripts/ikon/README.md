@@ -10,7 +10,9 @@ python -m venv /tmp/venv-ikon
 /tmp/venv-ikon/bin/pip install pillow fonttools brotli   # Windows: /tmp/venv-ikon/Scripts/pip
 
 # Pillow butuh TTF: ubah subset woff2 dari src/fonts menjadi TTF sementara
-/tmp/venv-ikon/bin/python -c "from fontTools.ttLib import TTFont; f=TTFont('src/fonts/fraunces-700.woff2'); f.flavor=None; f.save('/tmp/fraunces-700.ttf')"
+# Fraunces sudah tidak dipakai aplikasi; ambil dari riwayat git
+git show 05bc5e0:src/fonts/fraunces-700.woff2 > /tmp/fraunces-700.woff2
+/tmp/venv-ikon/bin/python -c "from fontTools.ttLib import TTFont; f=TTFont('/tmp/fraunces-700.woff2'); f.flavor=None; f.save('/tmp/fraunces-700.ttf')"
 
 # Salin blok Python di bawah ke /tmp/buat_ikon.py, lalu dari akar repo:
 /tmp/venv-ikon/bin/python /tmp/buat_ikon.py /tmp/fraunces-700.ttf public/ikon

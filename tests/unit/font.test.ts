@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 const FOLDER = join(process.cwd(), "src", "fonts");
-const FONT = ["fraunces-700.woff2", "atkinson-400.woff2", "atkinson-600.woff2"];
+const FONT = ["instrument-serif-400.woff2", "atkinson-400.woff2", "atkinson-600.woff2"];
 
 test.each(FONT)("font %s di-host sendiri", (nama) => {
   expect(existsSync(join(FOLDER, nama))).toBe(true);
@@ -14,6 +14,6 @@ test("total ukuran font tetap dalam anggaran halaman < 1 MB (<= 150 KB)", () => 
   expect(total).toBeLessThanOrEqual(150 * 1024);
 });
 
-test.each(["OFL-Fraunces.txt", "OFL-Atkinson.txt"])("lisensi %s ikut disertakan", (nama) => {
+test.each(["OFL-InstrumentSerif.txt", "OFL-Atkinson.txt"])("lisensi %s ikut disertakan", (nama) => {
   expect(existsSync(join(FOLDER, nama))).toBe(true);
 });
