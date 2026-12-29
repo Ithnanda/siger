@@ -2,7 +2,6 @@
 export const teks = {
   kepala: {
     langsungKeIsi: "Langsung ke isi halaman",
-    logo: "SIGER",
   },
   logo: {
     kata: "SIGER",
@@ -36,7 +35,6 @@ export const teks = {
       "Gagal: browser ini tidak mengizinkan SIGER menyimpan pengaturan. Tampilan ini tetap berlaku sampai halaman ditutup.",
   },
   kaki: {
-    logo: "SIGER",
     kepanjangan: "Sistem Interaktif Guide Experience Reality. Pemandu digital Museum Lampung.",
     privasi:
       "SIGER tidak meminta akun dan tidak melacak kunjungan Anda. Pengaturan tampilan hanya disimpan di perangkat ini.",

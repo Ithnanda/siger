@@ -32,4 +32,19 @@ export const JALUR_IKON = {
     { jenis: "jalur", d: "M16 28 C16 28 7 19.5 7 13 C7 8 11 4 16 4 C21 4 25 8 25 13 C25 19.5 16 28 16 28 Z" },
     { jenis: "lingkaran", cx: 16, cy: 13, r: 3 },
   ],
+  panahBawah: [{ jenis: "jalur", d: "M16 6 L16 26 M8 18 L16 26 L24 18" }],
+  panahKanan: [{ jenis: "jalur", d: "M6 16 L26 16 M18 8 L26 16 L18 24" }],
+  gambar: [
+    { jenis: "jalur", d: "M8 5 L24 5 C26 5 27 6 27 8 L27 24 C27 26 26 27 24 27 L8 27 C6 27 5 26 5 24 L5 8 C5 6 6 5 8 5 Z M9 27 L20 16 L27 22" },
+    { jenis: "lingkaran", cx: 12, cy: 12, r: 2.5 },
+  ],
+  film: [
+    { jenis: "jalur", d: "M7 6 L25 6 C27 6 28 7 28 9 L28 23 C28 25 27 26 25 26 L7 26 C5 26 4 25 4 23 L4 9 C4 7 5 6 7 6 Z M10 6 L10 26 M22 6 L22 26 M4 13 L10 13 M4 19 L10 19 M22 13 L28 13 M22 19 L28 19" },
+  ],
+  centang: [{ jenis: "jalur", d: "M6 17 L13 24 L26 9" }],
+  pasang: [{ jenis: "jalur", d: "M16 5 L16 20 M9 13 L16 20 L23 13 M6 27 L26 27" }],
+  akses: [
+    { jenis: "lingkaran", cx: 16, cy: 6, r: 2.5 },
+    { jenis: "jalur", d: "M6 12 C12 13.5 20 13.5 26 12 M16 13 L16 20 M16 20 L12 28 M16 20 L20 28" },
+  ],
 } as const satisfies Record<string, readonly BentukIkon[]>;

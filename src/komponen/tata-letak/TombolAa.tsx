@@ -16,7 +16,7 @@ export function TombolAa({ className = "" }: { className?: string }) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => setTerbuka(true)}
-        className={`inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-teks font-judul text-xl text-latar hover:bg-teks-2 hover:underline active:translate-y-px ${className}`}
+        className={`inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-teks font-judul text-2xl text-latar transition-[scale] duration-150 ease-out hover:underline active:scale-95 ${className}`}
       >
         {teks.panelTampilan.tombolTerlihat}
         <span className="sr-only">{teks.panelTampilan.tombolNama}</span>

@@ -273,13 +273,14 @@ html {
   }
 }
 
-html {
+/* Hanya setelah tautan #bagian ditekan. Gulir karena fokus keyboard atau pindah halaman tetap seketika. */
+html:has(:target) {
   scroll-behavior: smooth;
 }
 
 /* Permintaan HP selalu menang atas pilihan Biasa di panel Aa. */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:has(:target) {
     scroll-behavior: auto;
   }
 
@@ -293,7 +294,7 @@ html {
 }
 
 html[data-gerak="kurangi"] {
-  scroll-behavior: auto;
+  scroll-behavior: auto !important;
 
   &,
   & *,

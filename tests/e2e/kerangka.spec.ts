@@ -77,3 +77,21 @@ test("web: nav berada di dalam kepala halaman dan tidak menempel", async ({ page
   await expect(nav).toBeVisible();
   await expect(nav).not.toHaveCSS("position", "fixed");
 });
+
+test("logo di kepala halaman bernama SIGER dan menuju Beranda", async ({ page }) => {
+  await expect(page.getByRole("banner").getByRole("link", { name: "SIGER" })).toHaveAttribute("href", "/");
+});
+
+test("kaki halaman selalu gelap", async ({ page }) => {
+  await expect(page.getByRole("contentinfo")).toHaveCSS("background-color", "rgb(35, 29, 24)");
+});
+
+test("mengganti tema ke Redup memuat logo versi terang", async ({ page }) => {
+  await page.evaluate(() => {
+    document.documentElement.dataset.tema = "malam";
+  });
+  const logo = page.getByRole("banner").getByRole("img", { name: "SIGER" });
+  await expect(logo).toHaveCount(1);
+  await expect(logo).toHaveAttribute("src", /kata-terang/);
+  await expect.poll(() => logo.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+});
