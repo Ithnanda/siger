@@ -28,12 +28,14 @@ test.describe("gerak biasa", () => {
     await expect.poll(() => samar(page, ".masuk")).toEqual([]);
   });
 
-  test("bagian yang digulir ke layar terlihat penuh", async ({ page }) => {
+  // Pengunjung bisa berhenti menggulir kapan saja: teks di tepi bawah layar tidak boleh tertinggal samar.
+  test("bagian naik saat digulir ke layar tanpa pernah samar", async ({ page }) => {
     await page.goto("/");
+    expect(await samar(page, ".gulir")).toEqual([]);
     const bagian = page.getByRole("region", { name: "Sebelum berangkat" });
-    await expect(bagian).toHaveCSS("opacity", "0");
+    await expect(bagian).toHaveCSS("translate", "0px 32px");
     await bagian.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(bagian).toHaveCSS("opacity", "1");
+    await expect(bagian).toHaveCSS("translate", /^(none|0px)$/);
   });
 
   test("dasar halaman: tidak ada isi yang tertinggal samar", async ({ page }) => {

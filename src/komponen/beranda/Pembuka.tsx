@@ -11,7 +11,7 @@ export function Pembuka() {
   return (
     <section
       aria-labelledby="judul-beranda"
-      className={`${WADAH} pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-center lg:gap-24 lg:pt-14`}
+      className={`${WADAH} pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_480px] lg:items-center lg:gap-24 lg:pt-14`}
     >
       <div className="flex flex-col gap-4 lg:gap-5">
         <p className={`${SAPAAN} masuk jeda-0`}>{infoMuseum.sapaan}</p>

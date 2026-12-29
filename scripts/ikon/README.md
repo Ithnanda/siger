@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFont
 font_ttf, folder = sys.argv[1], sys.argv[2]
 LATAR, TULISAN = "#42180A", "#FFF7E5"
 
+
 def buat(ukuran, lebar_tulisan, nama):
     gambar = Image.new("RGB", (ukuran, ukuran), LATAR)
     gambar_tulis = ImageDraw.Draw(gambar)
@@ -40,6 +41,7 @@ def buat(ukuran, lebar_tulisan, nama):
     y = (ukuran - (bawah - atas)) / 2 - atas
     gambar_tulis.text((x, y), "SIGER", font=huruf, fill=TULISAN)
     gambar.save(f"{folder}/{nama}", optimize=True)
+
 
 buat(192, 0.78, "siger-192.png")
 buat(512, 0.78, "siger-512.png")

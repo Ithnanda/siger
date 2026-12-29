@@ -216,6 +216,12 @@ html {
   }
 }
 
+@keyframes naik-gulir {
+  from {
+    translate: 0 32px;
+  }
+}
+
 @keyframes ungkap {
   from {
     clip-path: inset(0 100% 0 0);
@@ -290,10 +296,11 @@ html {
   animation: ungkap 800ms var(--ease-mudah) 150ms both;
 }
 
-/* Rentangnya jarak tetap, bukan persen: bagian yang lebih tinggi dari layar tidak boleh lama samar saat dibaca. */
+/* Hanya bergeser, tidak memudar: pengunjung bisa berhenti menggulir kapan saja, dan teks di tepi bawah layar
+   harus tetap berkontras penuh. Rentangnya jarak tetap supaya bagian yang tinggi pun cepat diam. */
 @utility gulir {
   @supports (animation-timeline: view()) {
-    animation: muncul linear both;
+    animation: naik-gulir linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 140px;
   }

@@ -1,4 +1,5 @@
 """Membuat logo transparan dari PNG resmi berlatar putih. Pakai: olah-logo.py SUMBER FOLDER_KELUARAN"""
+
 import sys
 from pathlib import Path
 
@@ -18,7 +19,9 @@ def putih_ke_alfa(gambar):
         if alfa < 8:
             hasil.append((0, 0, 0, 0))
             continue
-        warna = (max(0, min(255, round(255 - (255 - k) * 255 / alfa))) for k in (r, g, b))
+        warna = (
+            max(0, min(255, round(255 - (255 - k) * 255 / alfa))) for k in (r, g, b)
+        )
         hasil.append((*warna, alfa))
     keluaran = Image.new("RGBA", gambar.size)
     keluaran.putdata(hasil)
@@ -32,7 +35,9 @@ def versi_terang(logo):
         if r < 150 and g < 110:
             hasil.append((*KREM, a))
         else:
-            hasil.append((*(round(k + (e - k) * 0.45) for k, e in zip((r, g, b), EMAS)), a))
+            hasil.append(
+                (*(round(k + (e - k) * 0.45) for k, e in zip((r, g, b), EMAS)), a)
+            )
     keluaran = Image.new("RGBA", logo.size)
     keluaran.putdata(hasil)
     return keluaran

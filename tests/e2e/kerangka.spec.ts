@@ -46,6 +46,8 @@ test("HP: nav bawah tidak menutupi elemen terakhir yang difokus keyboard", async
   test.skip(info.project.name !== "hp", "nav bawah hanya di bawah 1024 px");
   const nav = page.getByRole("navigation", { name: "Navigasi utama" });
   await expect(nav).toHaveCSS("position", "fixed");
+  // Hidrasi React membuang elemen uji yang disisipkan terlalu awal.
+  await page.waitForLoadState("networkidle");
 
   // Tautan terakhir sengaja diletakkan 40 px dari bawah layar, tepat di bawah nav bawah:
   // browser menganggapnya sudah terlihat, jadi hanya scroll-padding yang membuatnya digulir keluar dari balik nav.

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: "Tentang Museum Lampung, SIGER",
 };
 
-// Judul di kolom kiri 25rem mulai 1024 px, isi di kanan.
-const DUA_KOLOM = "lg:grid lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-x-16";
+// Judul di kolom kiri mulai 1024 px, isi di kanan. Lebar kolom dalam px: di huruf 200% hanya teks yang membesar.
+const DUA_KOLOM = "lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-x-16";
 
 function Pembuka() {
   return (
@@ -55,7 +55,7 @@ function RuangPamer() {
       </div>
       {/* Belum berupa tautan: daftar koleksi per ruang datang di F4. role="list": Safari menghapus makna daftar
           bila list-style none; nomornya hiasan karena urutan sudah dibacakan dari <ol>. */}
-      <ol role="list" className="mt-7 grid gap-x-10 gap-y-7 lg:mt-0 lg:grid-cols-2">
+      <ol  className="mt-7 grid gap-x-10 gap-y-7 lg:mt-0 lg:grid-cols-2">
         {infoMuseum.ruangPamer.map((ruang, i) => (
           <li key={`${ruang.nama}-${i}`} className="gulir flex items-baseline gap-4">
             <span aria-hidden="true" className="shrink-0 font-judul text-[2.25rem] leading-none text-aksen-teks">

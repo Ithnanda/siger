@@ -7,7 +7,7 @@ import { teks } from "@/teks/id";
 export function CuplikanAnimasi() {
   return (
     <section aria-labelledby="judul-cuplikan-animasi" className={`${WADAH} ${JARAK_BAGIAN}`}>
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[40rem_minmax(0,1fr)] lg:grid-rows-[1fr_auto_1fr] lg:gap-x-18">
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[640px_minmax(0,1fr)] lg:grid-rows-[1fr_auto_1fr] lg:gap-x-18">
         <h2 id="judul-cuplikan-animasi" className={`${JUDUL_BAGIAN} gulir lg:col-start-2 lg:self-end`}>
           {teks.beranda.cuplikanAnimasi}
         </h2>

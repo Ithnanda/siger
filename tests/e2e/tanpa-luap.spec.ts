@@ -1,9 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({}, info) => {
-  test.skip(info.project.name !== "hp", "diuji di layar HP 360 px");
-});
-
 test("panel Aa di huruf 200%: isinya tidak meluap dan halaman tidak melebar", async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem("siger:tampilan", JSON.stringify({ tema: "gading", ukuran: 200 }));
@@ -17,6 +13,18 @@ test("panel Aa di huruf 200%: isinya tidak meluap dan halaman tidak melebar", as
   expect(ukur).toEqual({ luap: 0, layar: page.viewportSize()!.width });
 });
 
+test("tablet 768 px di huruf 200%: tanpa geser ke samping", async ({ page }, info) => {
+  test.skip(info.project.name !== "hp", "cukup sekali");
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.addInitScript(() => {
+    window.localStorage.setItem("siger:tampilan", JSON.stringify({ tema: "gading", ukuran: 200 }));
+  });
+  for (const alamat of ["/", "/museum"]) {
+    await page.goto(alamat);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), alamat).toBe(768);
+  }
+});
+
 for (const ukuran of [100, 200]) {
   for (const alamat of ["/", "/museum", "/tidak-ada"]) {
     test(`${alamat} di huruf ${ukuran}%: tanpa geser ke samping dan target sentuh minimal 44 px`, async ({ page }) => {
@@ -25,7 +33,7 @@ for (const ukuran of [100, 200]) {
       }, JSON.stringify({ tema: "gading", ukuran }));
       await page.goto(alamat);
 
-      // Dibandingkan dengan lebar layar HP (360), bukan innerWidth: Chrome HP melebarkan viewport
+      // Dibandingkan dengan lebar layar yang diatur, bukan innerWidth: Chrome HP melebarkan viewport
       // mengikuti isi yang meluap, sehingga innerWidth ikut membesar dan luapan tidak terlihat.
       const lebarLayar = page.viewportSize()!.width;
       const lebar = await page.evaluate(() => ({ isi: document.documentElement.scrollWidth, layar: window.innerWidth }));

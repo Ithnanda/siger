@@ -13,7 +13,7 @@ export function KartuKoleksi({ nama, ruang, utama = false }: { nama: string; rua
         className={`mb-2 ${utama ? "aspect-[4/3] lg:aspect-auto lg:grow" : "aspect-[3/4] lg:aspect-[4/3]"}`}
       />
       {utama && (
-        <p className="self-start rounded-full bg-sorot px-3 text-kecil font-semibold text-sorot-teks kontras:border-2 kontras:border-teks">
+        <p className="mb-1 self-start rounded-full bg-sorot px-3 text-kecil font-semibold text-sorot-teks kontras:border-2 kontras:border-teks">
           {teks.kartuKoleksi.unggulan}
         </p>
       )}
