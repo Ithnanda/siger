@@ -11,7 +11,7 @@ export function KoleksiUnggulan() {
         {teks.beranda.koleksiUnggulan}
       </h2>
       <p className="gulir mt-2 text-teks-2">{teks.beranda.koleksiUnggulanKeterangan}</p>
-      <div className="mt-7 grid grid-cols-2 gap-x-3.5 gap-y-7 huruf-besar:grid-cols-1 lg:mt-10 lg:grid-cols-[1.25fr_1fr_1fr] lg:gap-x-7 lg:gap-y-10">
+      <div className="mt-7 grid grid-cols-2 gap-x-3.5 gap-y-7 huruf-besar:grid-cols-1 dua-kolom:mt-10 dua-kolom:grid-cols-[1.25fr_1fr_1fr] dua-kolom:gap-x-7 dua-kolom:gap-y-10">
         {infoMuseum.koleksiUnggulan.map((k, i) => (
           <KartuKoleksi key={k.slug} nama={k.nama} ruang={k.ruang} utama={i === 0} />
         ))}

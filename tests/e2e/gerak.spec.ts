@@ -38,6 +38,22 @@ test.describe("gerak biasa", () => {
     await expect(bagian).toHaveCSS("translate", /^(none|0px)$/);
   });
 
+  test("setelah logo terungkap, cincin fokusnya tidak terpotong", async ({ page }) => {
+    await page.goto("/");
+    const logo = page.getByRole("banner").getByRole("link", { name: "SIGER" });
+    await expect(logo).toHaveCSS("clip-path", "none");
+  });
+
+  test("menyalakan gerak lagi di panel tidak memutar ulang animasi masuk", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /atur tampilan/i }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("radio", { name: "Kurangi" }).check();
+    await dialog.getByRole("radio", { name: "Biasa" }).check();
+    const nama = await page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName));
+    expect(nama.filter((n) => ["naik", "tumbuh", "pudar", "muncul", "ungkap"].includes(n))).toEqual([]);
+  });
+
   test("dasar halaman: tidak ada isi yang tertinggal samar", async ({ page }) => {
     await page.goto("/museum");
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

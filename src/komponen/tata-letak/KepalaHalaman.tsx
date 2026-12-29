@@ -21,7 +21,7 @@ export function KepalaHalaman() {
           {teks.kepala.langsungKeIsi}
         </a>
         <Link href="/" className="ungkap order-1 inline-flex min-h-12 min-w-0 items-center">
-          <Logo jenis="kata" className="h-8 w-auto lg:h-10" />
+          <Logo jenis="kata" className="h-auto w-[8.5rem] lg:w-[10.7rem]" />
         </Link>
         <NavUtama className="lg:order-2 layar-pendek:order-4 layar-pendek:basis-full" />
       </div>

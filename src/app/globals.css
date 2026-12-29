@@ -134,8 +134,6 @@
   --color-sorot: #000000;
   --color-sorot-teks: #fff7e5;
   --color-bahaya-teks: #ffc687;
-  --shadow-nav: none;
-  --shadow-panel: none;
 }
 
 [data-tema="kontras"] a[href] {
@@ -162,6 +160,21 @@ html[data-ukuran="200"] {
 @custom-variant kontras (&:where([data-tema="kontras"] *));
 @custom-variant tema-gelap (&:where([data-tema="malam"] *, [data-tema="kontras"] *));
 @custom-variant huruf-besar (&:where([data-ukuran="150"] *, [data-ukuran="200"] *));
+
+/* Tata letak berkolom mulai 1024 px. Di huruf 150% dan 200% baru mulai 1360 px: kolomnya terlalu sempit
+   untuk huruf sebesar itu dan kata akan terpotong, jadi isi tetap satu kolom. */
+@custom-variant dua-kolom {
+  @media (width >= 64rem) {
+    &:where(:root:not([data-ukuran="150"], [data-ukuran="200"]) *) {
+      @slot;
+    }
+  }
+  @media (width >= 85rem) {
+    &:where([data-ukuran="150"] *, [data-ukuran="200"] *) {
+      @slot;
+    }
+  }
+}
 
 /* Layar pendek: di bawah 1024 px nav bawah (4.5rem, ikut membesar dengan tombol Aa) hanya menempel bila
    tingginya paling banyak seperempat tinggi layar. Bila lebih, nav pindah ke kepala halaman dan ikut tergulir.
@@ -279,7 +292,8 @@ html {
   animation: halaman-masuk 220ms var(--ease-mudah) both;
 }
 
-[data-pindah] .masuk {
+/* Pembuka hanya diputar saat SIGER baru dibuka. Penandanya dipasang PenandaPindah dan PanelTampilan. */
+[data-pindah] :is(.masuk, .ungkap) {
   animation: none;
 }
 
@@ -292,8 +306,9 @@ html {
   --jeda: --value(integer);
 }
 
+/* backwards, bukan both: clip-path yang tertinggal akan memotong cincin fokus logo. */
 @utility ungkap {
-  animation: ungkap 800ms var(--ease-mudah) 150ms both;
+  animation: ungkap 800ms var(--ease-mudah) 150ms backwards;
 }
 
 /* Hanya bergeser, tidak memudar: pengunjung bisa berhenti menggulir kapan saja, dan teks di tepi bawah layar

@@ -7,7 +7,7 @@ import { teks } from "@/teks/id";
 
 export function TentangDanKunjungan() {
   return (
-    <div className={`${WADAH} ${JARAK_BAGIAN} grid gap-16 lg:grid-cols-2 lg:gap-24`}>
+    <div className={`${WADAH} ${JARAK_BAGIAN} grid gap-16 dua-kolom:grid-cols-2 dua-kolom:gap-24`}>
       <section aria-labelledby="judul-tentang" className="gulir flex flex-col items-start gap-4">
         <h2 id="judul-tentang" className={JUDUL_BAGIAN}>
           {teks.beranda.tentang}

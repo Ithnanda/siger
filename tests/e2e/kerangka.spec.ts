@@ -115,4 +115,5 @@ test("catatan warna hanya terlihat di tema Kontras tinggi", async ({ page }) => 
   await expect(catatan).toBeHidden();
   await dialog.getByRole("radio", { name: "Kontras tinggi" }).check();
   await expect(catatan).toBeVisible();
+  await expect(dialog).toHaveCSS("box-shadow", /^(none|(rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(, )?)+)$/);
 });

@@ -21,7 +21,7 @@ export function FotoPembuka({ className = "" }: { className?: string }) {
     <figure className={className}>
       <picture>
         <source media="(min-width: 64rem)" srcSet={web.srcSet} sizes={web.sizes} width={web.width} height={web.height} />
-        <img {...hp} alt={alt} className="aspect-[4/3] w-full rounded-foto bg-permukaan object-cover lg:aspect-[4/5]" />
+        <img {...hp} alt={alt} className="aspect-[4/3] w-full rounded-foto bg-permukaan object-cover object-top dua-kolom:aspect-[4/5]" />
       </picture>
       <figcaption className="mt-3 text-kecil text-teks-2">
         {keterangan}

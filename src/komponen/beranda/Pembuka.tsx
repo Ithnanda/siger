@@ -11,9 +11,9 @@ export function Pembuka() {
   return (
     <section
       aria-labelledby="judul-beranda"
-      className={`${WADAH} pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_480px] lg:items-center lg:gap-24 lg:pt-14`}
+      className={`${WADAH} pt-6 dua-kolom:grid dua-kolom:grid-cols-[minmax(0,1fr)_480px] dua-kolom:items-center dua-kolom:gap-24 dua-kolom:pt-14`}
     >
-      <div className="flex flex-col gap-4 lg:gap-5">
+      <div className="flex flex-col gap-4 dua-kolom:gap-5">
         <p className={`${SAPAAN} masuk jeda-0`}>{infoMuseum.sapaan}</p>
         <h1 id="judul-beranda" className="masuk jeda-1 font-judul text-judul-1 text-balance">
           {teks.beranda.judul}
@@ -26,14 +26,14 @@ export function Pembuka() {
             <Ikon nama="panahBawah" className="size-5 shrink-0" />
           </a>
           {/* Pembungkus karena kelas tombol sudah memakai inline-flex, yang mengalahkan hidden. */}
-          <div className="hidden lg:block">
+          <div className="hidden dua-kolom:block">
             <Link href="/museum" className={kelasTombol("kedua")}>
               {teks.beranda.keTentangMuseum}
             </Link>
           </div>
         </div>
       </div>
-      <FotoPembuka className="masuk jeda-4 mt-10 lg:mt-0" />
+      <FotoPembuka className="masuk jeda-4 mt-10 dua-kolom:mt-0" />
     </section>
   );
 }

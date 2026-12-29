@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { TombolAa } from "@/komponen/tata-letak/TombolAa";
+import { teks } from "@/teks/id";
 
 const html = document.documentElement;
 
@@ -53,6 +54,23 @@ test("memilih Hijau Hutan dan Kurangi langsung berlaku", async () => {
   expect({ ...html.dataset }).toMatchObject({ warna: "hijau", gerak: "kurangi" });
 });
 
+test("catatan warna dan gerak dibacakan bersama kelompoknya", async () => {
+  const { pengguna, dialog } = await bukaPanel();
+  const warna = within(dialog).getByRole("group", { name: "Warna" });
+  const gerak = within(dialog).getByRole("group", { name: "Gerak" });
+  expect(warna).not.toHaveAccessibleDescription();
+  expect(gerak).not.toHaveAccessibleDescription();
+  await pengguna.click(within(dialog).getByRole("radio", { name: "Kontras tinggi" }));
+  expect(warna).toHaveAccessibleDescription(teks.panelTampilan.catatanKontras);
+});
+
+test("catatan gerak hanya ada bila HP meminta gerak dikurangi", async () => {
+  vi.stubGlobal("matchMedia", (kueri: string) => ({ matches: kueri === "(prefers-reduced-motion: reduce)" }));
+  const { dialog } = await bukaPanel();
+  expect(within(dialog).getByRole("group", { name: "Gerak" })).toHaveAccessibleDescription(teks.panelTampilan.catatanGerak);
+  vi.unstubAllGlobals();
+});
+
 test("memilih Kontras tinggi langsung mengubah tampilan", async () => {
   const { pengguna, dialog } = await bukaPanel();
   await pengguna.click(within(dialog).getByRole("radio", { name: "Kontras tinggi" }));
@@ -75,7 +93,7 @@ test("Batal mengembalikan tampilan sebelum panel dibuka tanpa menyimpan", async 
   await pengguna.click(within(dialog).getByRole("radio", { name: "Kurangi" }));
   await pengguna.click(within(dialog).getByRole("radio", { name: "150%" }));
   await pengguna.click(within(dialog).getByRole("button", { name: "Batal" }));
-  expect({ ...html.dataset }).toEqual({ tema: "gading", ukuran: "100", warna: "emas", gerak: "biasa" });
+  expect({ ...html.dataset }).toMatchObject({ tema: "gading", ukuran: "100", warna: "emas", gerak: "biasa" });
   expect(window.localStorage.getItem("siger:tampilan")).toBeNull();
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
