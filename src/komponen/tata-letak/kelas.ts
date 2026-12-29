@@ -6,9 +6,6 @@ export const WADAH = "w-full px-[20px] sm:px-[32px] lg:px-[max(32px,calc((100%-7
 // Jarak antarbagian: HP 64, tablet 96, web 128. Hanya di atas, supaya tidak pernah dobel.
 export const JARAK_BAGIAN = "pt-16 sm:pt-24 lg:pt-32";
 
-// Dihapus bersama halaman museum lama.
-export const JARAK_BAGIAN_BAWAH = "pb-12 sm:pb-16 lg:pb-24";
-
 export const JUDUL_BAGIAN = "font-judul text-judul-2 text-balance";
 export const JUDUL_KARTU = "font-isi font-semibold text-judul-3";
 export const SAPAAN = "font-semibold text-aksen-teks";

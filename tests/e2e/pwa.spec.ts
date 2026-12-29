@@ -37,5 +37,6 @@ test("alamat yang tidak ada menampilkan halaman 404 yang jelas", async ({ page }
   expect(respons?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Halaman tidak ditemukan");
   await expect(page.getByRole("link", { name: "Kembali ke Beranda" })).toHaveAttribute("href", "/");
+  await expect(page.getByText("404", { exact: true })).toBeVisible();
   await expect(page.locator(".bg-aksi:visible")).toHaveCount(1);
 });

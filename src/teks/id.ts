@@ -59,20 +59,22 @@ export const teks = {
     sebelumBerangkat: "Sebelum berangkat",
   },
   museum: {
-    judul: "Tentang Museum Lampung",
+    sapaan: "Tentang",
+    judul: "Museum Lampung",
     fotoGedung: "[Foto gedung museum dari pihak museum]",
     kisah: "Kisah museum",
     ruangPamer: "Ruang pamer",
     ruangPamerKeterangan: "Koleksi yang ada di SIGER punya kode QR di labelnya.",
     rencanakan: "Rencanakan kunjungan",
     akses: "Akses untuk semua pengunjung",
-    // F6 menambah suara dan bahasa sederhana ke kalimat ini begitu panel Aa lengkap.
-    aksesTombolAa: "Di setiap halaman SIGER, tombol Aa di pojok kanan atas mengatur ukuran huruf dan kontras warna.",
+    // F6 menambah kecepatan suara dan bahasa sederhana ke kalimat ini begitu keduanya ada di panel Aa.
+    aksesTombolAa: "Di setiap halaman SIGER, tombol Aa di pojok kanan atas mengatur tema, warna, ukuran huruf, dan gerak.",
   },
   pasang: {
     tombol: "Pasang SIGER di layar HP",
   },
   tidakDitemukan: {
+    kode: "404",
     judul: "Halaman tidak ditemukan",
     keterangan: "Alamat ini tidak ada di SIGER. Mungkin kode QR-nya sudah lama atau alamatnya salah ketik.",
     keBeranda: "Kembali ke Beranda",
