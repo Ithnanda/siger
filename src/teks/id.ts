@@ -4,6 +4,14 @@ export const teks = {
     langsungKeIsi: "Langsung ke isi halaman",
     logo: "SIGER",
   },
+  logo: {
+    kata: "SIGER",
+    penuh: "SIGER, Sistem Interaktif Guide Experience Reality",
+  },
+  fotoPembuka: {
+    kredit: (fotografer: string) => `Foto: ${fotografer}, Wikimedia Commons (dipotong)`,
+    lisensi: (lisensi: string) => `Lisensi ${lisensi}`,
+  },
   nav: {
     label: "Navigasi utama",
     beranda: "Beranda",

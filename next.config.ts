@@ -5,6 +5,7 @@ import type { NextConfig } from "next";
 // tidak cocok dengan nonce (panduan "Content Security Policy" Next.js 16).
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: { qualities: [75] },
   turbopack: {
     rules: {
       "*.css": {

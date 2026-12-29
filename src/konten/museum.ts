@@ -6,6 +6,15 @@ export const infoMuseum: InfoMuseum = skemaInfoMuseum.parse({
   sapaan: "Tabik pun, selamat datang di",
   pengantarBeranda:
     "Di ruang pamer, pindai kode QR di label artefak untuk melihat AR dan videonya. Di rumah, jelajahi koleksinya dari sini.",
+  // Sementara, sampai foto resmi museum diterima. Lisensinya mewajibkan kredit tetap tampil.
+  fotoPembuka: {
+    alt: "Mahkota siger dari logam keperakan berukir sulur bunga, dipajang di atas kain tapis bergaris cokelat bersulam benang emas.",
+    keterangan: "Siger di atas kain tapis, ruang Etnografika Museum Lampung.",
+    fotografer: "Xiangliangzai",
+    lisensi: "CC BY-SA 4.0",
+    urlSumber: "https://commons.wikimedia.org/wiki/File:Etnografika_Museum_Lampung_(10).jpg",
+    urlLisensi: "https://creativecommons.org/licenses/by-sa/4.0/deed.id",
+  },
   jamBuka: "[Jam buka dari museum]",
   hargaTiket: "[Harga tiket dari museum]",
   alamat: "[Alamat lengkap dari museum]",
