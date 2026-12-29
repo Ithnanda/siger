@@ -9,6 +9,8 @@ beforeEach(() => {
   window.localStorage.clear();
   html.setAttribute("data-tema", "gading");
   html.setAttribute("data-ukuran", "100");
+  html.setAttribute("data-warna", "emas");
+  html.setAttribute("data-gerak", "biasa");
 });
 
 afterEach(() => {
@@ -57,7 +59,7 @@ test("Simpan menulis ke perangkat dan menutup panel", async () => {
   const { pengguna, dialog } = await bukaPanel();
   await pengguna.click(within(dialog).getByRole("radio", { name: "200%" }));
   await pengguna.click(within(dialog).getByRole("button", { name: "Simpan" }));
-  expect(window.localStorage.getItem("siger:tampilan")).toBe('{"tema":"gading","ukuran":200}');
+  expect(window.localStorage.getItem("siger:tampilan")).toBe('{"tema":"gading","ukuran":200,"warna":"emas","gerak":"biasa"}');
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(html.dataset.ukuran).toBe("200");
 });
@@ -67,7 +69,7 @@ test("Batal mengembalikan tampilan sebelum panel dibuka tanpa menyimpan", async 
   await pengguna.click(within(dialog).getByRole("radio", { name: "Malam, untuk ruang redup" }));
   await pengguna.click(within(dialog).getByRole("radio", { name: "150%" }));
   await pengguna.click(within(dialog).getByRole("button", { name: "Batal" }));
-  expect([html.dataset.tema, html.dataset.ukuran]).toEqual(["gading", "100"]);
+  expect({ ...html.dataset }).toEqual({ tema: "gading", ukuran: "100", warna: "emas", gerak: "biasa" });
   expect(window.localStorage.getItem("siger:tampilan")).toBeNull();
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });

@@ -3,17 +3,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { kelasTombol } from "@/komponen/tombol";
 import {
+  PILIHAN_TEMA,
+  PILIHAN_UKURAN,
   bacaDariElemen,
   simpanPengaturan,
   terapkanPengaturan,
   type PengaturanTampilan,
-  type Tema,
-  type UkuranHuruf,
 } from "@/tampilan/pengaturan";
 import { teks } from "@/teks/id";
-
-const PILIHAN_TEMA: Tema[] = ["gading", "malam", "kontras"];
-const PILIHAN_UKURAN: UkuranHuruf[] = [100, 125, 150, 200];
 
 function penyimpananPerangkat(): Storage | null {
   try {
