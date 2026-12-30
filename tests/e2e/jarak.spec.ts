@@ -1,15 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-// Dokumen 06 bagian 9: jarak antarbagian HP 48, web 96. Dua bagian berlatar sama yang berurutan
+// Desain galeri hidup 5.6: jarak antarbagian HP 64, web 128. Dua bagian berlatar sama yang berurutan
 // tidak boleh sama-sama memberi jarak atas dan bawah, karena celahnya jadi dua kali lipat.
-const JARAK = { hp: 48, web: 96 } as const;
+const JARAK = { hp: 64, web: 128 } as const;
+
+// Animasi muncul menggeser kotak, jadi jarak diukur tanpa gerak.
+test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 for (const alamat of ["/", "/museum"]) {
   test(`${alamat}: celah antara dua bagian berlatar sama mengikuti jarak antarbagian`, async ({ page }, info) => {
     await page.goto(alamat);
 
     const celah = await page.evaluate(() => {
-      // Elemen yang diputar atau digeser (belah ketupat Garis Berlian) menonjol keluar dari kotak tata letaknya;
+      // Elemen yang diputar atau digeser menonjol keluar dari kotak tata letaknya;
       // kotak induknya sudah mewakili tempatnya dalam tata letak.
       const tanpaUbahBentuk = (gaya: CSSStyleDeclaration) =>
         [gaya.transform, gaya.rotate, gaya.translate, gaya.scale].every((nilai) => nilai === "none");

@@ -1,32 +1,44 @@
 import { expect, test } from "@playwright/test";
+import { infoMuseum } from "../../src/konten/museum";
+
+const foto = infoMuseum.fotoPembuka;
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("satu judul utama dan urutan bagian sesuai mockup", async ({ page }, info) => {
+test("satu judul utama dan urutan bagian", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(["Museum Lampung"]);
-
-  const pintuMasuk = info.project.name === "web" ? "Satu pemandu, dua pintu masuk" : "Sedang di ruang pamer?";
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
-    pintuMasuk,
+    "Sedang di ruang pamer?",
     "Koleksi unggulan",
     "Cuplikan animasi",
     "Tentang Museum Lampung",
     "Sebelum berangkat",
   ]);
-
-  if (info.project.name === "web") {
-    const bagian = page.getByRole("region", { name: "Satu pemandu, dua pintu masuk" });
-    await expect(bagian.getByRole("heading", { level: 3 })).toHaveText(["Di ruang pamer", "Dari rumah atau sekolah"]);
-  }
 });
 
-test("tombol utama menuju koleksi unggulan dan hanya ada satu tombol emas", async ({ page }) => {
-  const tautan = page.getByRole("link", { name: "Lihat koleksi unggulan" });
-  await expect(tautan).toHaveAttribute("href", "#koleksi-unggulan");
-  await expect(page.locator("#koleksi-unggulan")).toHaveCount(1);
+test("tombol utama menuju koleksi unggulan dan hanya ada satu tombol utama", async ({ page }) => {
   await expect(page.locator(".bg-aksi:visible")).toHaveCount(1);
+  await page.getByRole("link", { name: "Lihat koleksi unggulan" }).click();
+  await expect(page.getByRole("heading", { name: "Koleksi unggulan" })).toBeInViewport();
+});
+
+test("foto pembuka termuat dengan kredit dan lisensi", async ({ page }) => {
+  const gambar = page.getByRole("img", { name: foto.alt });
+  await expect.poll(() => gambar.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByRole("link", { name: /Foto: Xiangliangzai/ })).toHaveAttribute("href", foto.urlSumber);
+  await expect(page.getByRole("link", { name: /CC BY-SA 4\.0/ })).toHaveAttribute("href", foto.urlLisensi);
+});
+
+test("foto pembuka gagal dimuat: ruang dan kreditnya tetap ada", async ({ page }, info) => {
+  await page.route("**/_next/image**", (rute) => rute.abort());
+  await page.reload();
+  const kotak = (await page.getByRole("img", { name: foto.alt }).boundingBox())!;
+  const rasio = info.project.name === "web" ? 5 / 4 : 3 / 4;
+  expect(Math.abs(kotak.height - kotak.width * rasio)).toBeLessThanOrEqual(2);
+  await expect(page.getByText(foto.keterangan)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Foto: Xiangliangzai/ })).toBeVisible();
 });
 
 test("langkah di ruang pamer berupa daftar bernomor dua langkah", async ({ page }) => {
@@ -47,7 +59,7 @@ test("tautan ke halaman Tentang Museum", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Baca tentang museum" })).toHaveAttribute("href", "/museum");
 });
 
-test("kartu koleksi dan poster animasi belum bisa diklik sampai F3 dan F4", async ({ page }) => {
+test("kartu koleksi dan sampul animasi belum bisa diklik sampai F3 dan F4", async ({ page }) => {
   await expect(page.locator("#koleksi-unggulan article")).toHaveCount(5);
   await expect(page.locator("#koleksi-unggulan a")).toHaveCount(0);
   const animasi = page.getByRole("region", { name: "Cuplikan animasi" });

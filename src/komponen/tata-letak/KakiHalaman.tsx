@@ -1,22 +1,23 @@
-import { GarisBerlian } from "@/komponen/motif/GarisBerlian";
+import { Logo } from "@/komponen/Logo";
 import { teks } from "@/teks/id";
 import { WADAH } from "./kelas";
 
-// Kaki halaman selalu gelap (dokumen 06), jadi memakai palet langsung, bukan token tema.
 // Tautan umpan balik menyusul di F10.
 export function KakiHalaman() {
   return (
-    <footer className="bg-tinta text-gading">
-      <div className={`${WADAH} py-12 lg:py-16`}>
-        <GarisBerlian />
-        <div className="mt-8 grid gap-6 text-kecil lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
-          <div className="flex flex-col gap-3">
-            <p className="font-judul text-judul-2">{teks.kaki.logo}</p>
-            <p className="text-salem">{teks.kaki.kepanjangan}</p>
-            <p>{teks.kaki.privasi}</p>
-          </div>
-          <p className="text-salem lg:self-end">{teks.kaki.pendanaan}</p>
+    <footer
+      data-permukaan="gelap"
+      className="mt-24 rounded-t-[32px] bg-permukaan text-teks lg:mt-36 lg:rounded-t-[40px] kontras:border-t-3 kontras:border-teks"
+    >
+      <div
+        className={`${WADAH} grid gap-4 py-10 text-kecil lg:grid-cols-[minmax(0,1fr)_minmax(0,384px)] lg:items-end lg:gap-x-16 lg:py-16`}
+      >
+        <div className="flex max-w-cerita flex-col gap-4">
+          <Logo jenis="penuh" className="mb-2 h-auto w-[200px] lg:w-[240px]" />
+          <p className="text-teks-2">{teks.kaki.kepanjangan}</p>
+          <p>{teks.kaki.privasi}</p>
         </div>
+        <p className="text-teks-2">{teks.kaki.pendanaan}</p>
       </div>
     </footer>
   );

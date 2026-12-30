@@ -4,9 +4,11 @@ import { Ikon, type NamaIkon } from "./ikon/Ikon";
 // <dl> hanya boleh berisi satu lapis <div> berisi <dt>/<dd>, jadi ikon hiasan diletakkan di dalam <dt>.
 export function BarisInfo({ ikon, judul, isi }: { ikon: NamaIkon; judul: string; isi: string }) {
   return (
-    <div className="relative border-b border-ornamen py-4 pl-10">
+    <div className="relative min-h-11 pl-[60px]">
       <dt className="text-kecil text-teks-2">
-        <Ikon nama={ikon} className="absolute top-5 left-0 size-6 text-teks" />
+        <span className="absolute top-1 left-0 grid size-[44px] place-items-center rounded-full bg-permukaan text-teks kontras:border-2 kontras:border-teks">
+          <Ikon nama={ikon} className="size-[24px]" />
+        </span>
         {judul}
       </dt>
       <dd>{isi}</dd>

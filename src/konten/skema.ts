@@ -2,10 +2,19 @@ import { z } from "zod";
 
 // Isi museum sementara berupa data bertipe; F11 menggantinya dengan data dari database dengan skema yang sama.
 const teksIsi = z.string().trim().min(1);
+const urlAman = z.url({ protocol: /^https$/ });
 
 export const skemaInfoMuseum = z.object({
   sapaan: teksIsi,
   pengantarBeranda: teksIsi,
+  fotoPembuka: z.object({
+    alt: teksIsi,
+    keterangan: teksIsi,
+    fotografer: teksIsi,
+    lisensi: teksIsi,
+    urlSumber: urlAman,
+    urlLisensi: urlAman,
+  }),
   jamBuka: teksIsi,
   hargaTiket: teksIsi,
   alamat: teksIsi,

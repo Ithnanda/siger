@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { fontIsi, fontJudul } from "@/fonts";
 import { KakiHalaman } from "@/komponen/tata-letak/KakiHalaman";
 import { KepalaHalaman } from "@/komponen/tata-letak/KepalaHalaman";
+import { PenandaPindah } from "@/komponen/tata-letak/PenandaPindah";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* Padding bawah setinggi nav bawah supaya isi terakhir tidak tertutup di HP (tanpa nav bawah di layar pendek). */}
       <body className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 layar-pendek:pb-0">
+        <PenandaPindah />
         <KepalaHalaman />
         {children}
         <KakiHalaman />

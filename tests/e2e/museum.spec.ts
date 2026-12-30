@@ -15,9 +15,10 @@ test("judul halaman dan urutan bagian", async ({ page }) => {
   ]);
 });
 
-test("ruang pamer berupa daftar tanpa tautan sampai F4", async ({ page }) => {
+test("ruang pamer bernomor tanpa tautan sampai F4", async ({ page }) => {
   const ruang = page.getByRole("region", { name: "Ruang pamer" });
   await expect(ruang.getByRole("list").getByRole("listitem")).toHaveCount(2);
+  await expect(ruang.getByText(/^\d\d$/)).toHaveText(["01", "02"]);
   await expect(ruang.locator("a")).toHaveCount(0);
 });
 
@@ -28,7 +29,7 @@ test("info kunjungan berupa daftar istilah", async ({ page }) => {
 
 test("panel akses menjelaskan tombol Aa", async ({ page }) => {
   const akses = page.getByRole("region", { name: "Akses untuk semua pengunjung" });
-  await expect(akses).toContainText("tombol Aa");
+  await expect(akses).toContainText("tombol Aa di pojok kanan atas mengatur tema, warna, ukuran huruf, dan gerak");
 });
 
 test("tautan Museum ditandai sebagai halaman aktif", async ({ page }, info) => {

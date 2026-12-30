@@ -31,6 +31,12 @@ describe("skema menolak isi yang salah", () => {
     expect(skemaInfoMuseum.safeParse({ ...sah(), kisah: [kosong] }).success).toBe(false);
   });
 
+  test.each(["urlSumber", "urlLisensi"])("kredit foto dengan %s bukan https", (kunci) => {
+    const isi = sah();
+    const fotoPembuka = { ...isi.fotoPembuka, [kunci]: "http://contoh.id" };
+    expect(skemaInfoMuseum.safeParse({ ...isi, fotoPembuka }).success).toBe(false);
+  });
+
   test("tanpa ruang pamer atau kisah", () => {
     expect(skemaInfoMuseum.safeParse({ ...sah(), ruangPamer: [] }).success).toBe(false);
     expect(skemaInfoMuseum.safeParse({ ...sah(), kisah: [] }).success).toBe(false);
