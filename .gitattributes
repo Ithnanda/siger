@@ -1,4 +1,4 @@
-# Akhir baris LF di semua file teks, supaya skrip hook (.githooks) tetap jalan di Windows dan server Linux.
+# Akhir baris LF di semua file teks, supaya sama di Windows dan server Linux.
 * text=auto eol=lf
 
 # File biner: jangan diubah git
