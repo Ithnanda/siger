@@ -1,6 +1,6 @@
 # Subset font
 
-Font di `src/fonts/` dibuat sekali dengan langkah ini, lalu hasilnya di-commit. Alat Python di sini bukan dependensi aplikasi; jalankan di venv terpisah di luar repo.
+Font di `src/bersama/fonts/` dibuat sekali dengan langkah ini, lalu hasilnya di-commit. Alat Python di sini bukan dependensi aplikasi; jalankan di venv terpisah di luar repo.
 
 Sumber: repo resmi Google Fonts di GitHub (`google/fonts`), lisensi SIL Open Font License 1.1.
 
@@ -31,7 +31,7 @@ for f in instrument-serif-400 atkinson-400 atkinson-600; do
   $FT subset "$f.ttf" --flavor=woff2 --layout-features='*' --unicodes="$UNI" --output-file="$f.woff2"
 done
 
-cp instrument-serif-400.woff2 atkinson-400.woff2 atkinson-600.woff2 OFL-InstrumentSerif.txt OFL-Atkinson.txt <repo>/src/fonts/
+cp instrument-serif-400.woff2 atkinson-400.woff2 atkinson-600.woff2 OFL-InstrumentSerif.txt OFL-Atkinson.txt <repo>/src/bersama/fonts/
 ```
 
-`tests/unit/font.test.ts` memeriksa total ukuran ketiga file tetap <= 150 KB. Bila lewat, persempit rentang unicode dulu sebelum menaikkan batas.
+`tests/unit/bersama/font.test.ts` memeriksa total ukuran ketiga file tetap <= 150 KB. Bila lewat, persempit rentang unicode dulu sebelum menaikkan batas.

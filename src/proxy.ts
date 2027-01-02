@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { buatCsp, HEADER_KEAMANAN } from "@/keamanan/csp";
+import { buatCsp, HEADER_KEAMANAN } from "@/bersama/keamanan/csp";
 
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");

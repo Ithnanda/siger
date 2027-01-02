@@ -1,5 +1,5 @@
 // Memasang tema, ukuran huruf, warna, dan gerak di <html> sebelum halaman digambar, supaya tidak ada kedipan warna.
-// Aturan nilainya sama dengan skemaPengaturanTampilan di src/tampilan/pengaturan.ts:
+// Aturan nilainya sama dengan skemaPengaturanTampilan di src/fitur/tampilan/pengaturan.ts:
 // objek harus valid seluruhnya, kalau tidak dipakai bawaan.
 (function () {
   var tema = "gading";

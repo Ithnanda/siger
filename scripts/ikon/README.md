@@ -9,7 +9,7 @@ Dibuat sekali dengan Pillow di venv terpisah di luar repo (bukan dependensi apli
 python -m venv /tmp/venv-ikon
 /tmp/venv-ikon/bin/pip install pillow fonttools brotli   # Windows: /tmp/venv-ikon/Scripts/pip
 
-# Pillow butuh TTF: ubah subset woff2 dari src/fonts menjadi TTF sementara
+# Pillow butuh TTF: ubah subset woff2 dari src/bersama/fonts menjadi TTF sementara
 # Fraunces sudah tidak dipakai aplikasi; ambil dari riwayat git
 git show 05bc5e0:src/fonts/fraunces-700.woff2 > /tmp/fraunces-700.woff2
 /tmp/venv-ikon/bin/python -c "from fontTools.ttLib import TTFont; f=TTFont('/tmp/fraunces-700.woff2'); f.flavor=None; f.save('/tmp/fraunces-700.ttf')"

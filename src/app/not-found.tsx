@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { IsiHalaman } from "@/komponen/tata-letak/IsiHalaman";
-import { JUDUL_BAGIAN, WADAH } from "@/komponen/tata-letak/kelas";
-import { kelasTombol } from "@/komponen/tombol";
-import { teks } from "@/teks/id";
+import { IsiHalaman } from "@/bersama/tata-letak/IsiHalaman";
+import { JUDUL_BAGIAN, WADAH } from "@/bersama/tata-letak/kelas";
+import { kelasTombol } from "@/bersama/komponen/tombol";
+import { teks } from "@/bersama/teks/id";
 
 export default function TidakDitemukan() {
   return (
