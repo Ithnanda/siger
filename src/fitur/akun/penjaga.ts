@@ -16,7 +16,8 @@ export async function periksaSesi(header: Headers): Promise<Keadaan> {
   // Server action bisa dikirim ke alamat mana pun, termasuk server publik.
   if (bacaPintu(process.env.SIGER_PINTU) !== "dasbor") return { jenis: "ditolak" };
 
-  const sesi = await ambilAuth().api.getSession({ headers: header });
+  // Perpanjangan di sini hanya sampai ke database, cookie-nya hilang. Itu tugas PenyegarSesi.
+  const sesi = await ambilAuth().api.getSession({ headers: header, query: { disableRefresh: true } });
   const peran = bacaPeran(sesi?.user.peran);
   if (!sesi || !peran || sesi.user.aktif !== true) return { jenis: "ditolak" };
 

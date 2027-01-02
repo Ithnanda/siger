@@ -55,6 +55,15 @@ describe("periksaSesi", () => {
     expect(await periksaSesi(peramban.headers)).toEqual({ jenis: "ditolak" });
   });
 
+  it("tidak menghabiskan jatah perpanjangan cookie, yang hanya bisa dikirim lewat get-session", async () => {
+    const { peramban } = await masukLengkap();
+    const sepuluhMenitLalu = Date.now() - 10 * 60 * 1000;
+    await ambilDb().update(session).set({ expiresAt: new Date(sepuluhMenitLalu + 8 * 60 * 60 * 1000) });
+    await periksaSesi(peramban.headers);
+    const kue = (await peramban.kirim("/get-session")).headers.getSetCookie().join();
+    expect(kue).toMatch(/session_token=[^,]*max-age=28800/i);
+  });
+
   it("menolak cookie sah di server publik", async () => {
     const { peramban } = await masukLengkap("admin");
     vi.stubEnv("SIGER_PINTU", "");

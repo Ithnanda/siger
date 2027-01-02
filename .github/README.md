@@ -53,7 +53,7 @@ SIGER belum dirilis. Sebagian isi museum masih berupa penanda dalam kurung siku,
 | Bahasa Indonesia, Inggris, dan Lampung | Direncanakan |
 | Mode offline dasar | Direncanakan |
 | Umpan balik anonim | Direncanakan |
-| Dasbor staf dan tinjauan kurator | Direncanakan |
+| Dasbor petugas museum | Sebagian: login dua langkah, akun, dan riwayat sudah ada. Mengisi koleksi dan tinjauan kurator berikutnya |
 
 ## Menjalankan di komputer
 
@@ -66,7 +66,7 @@ npm ci
 npm run dev
 ```
 
-Buka <http://localhost:3000>. Saat ini belum ada variabel lingkungan yang perlu diisi.
+Buka <http://localhost:3000>. Situs pengunjung belum butuh variabel lingkungan atau database.
 
 | Perintah | Kegunaan |
 |---|---|
@@ -76,11 +76,23 @@ Buka <http://localhost:3000>. Saat ini belum ada variabel lingkungan yang perlu 
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Pemeriksaan tipe TypeScript |
 | `npm test` | Tes unit dengan Vitest |
+| `npm run test:integrasi` | Tes login, akun, dan riwayat dengan PostgreSQL sungguhan |
 | `npm run test:e2e` | Tes browser dengan Playwright |
 | `npm run qr -- https://alamat-situs` | Membuat kode QR untuk setiap koleksi |
 | `npm run audit` | Pemeriksaan celah keamanan dependensi |
 
 Sebelum tes browser pertama, pasang Chromium dengan `npx playwright install chromium`.
+
+### Dasbor petugas
+
+Dasbor berjalan sebagai server terpisah. Di situs pengunjung, semua alamatnya dijawab 404. Dasbor, tes integrasi, dan tes browser dasbor butuh PostgreSQL 18; cara menyiapkannya ada di [`scripts/database`](../scripts/database/README.md).
+
+| Perintah | Kegunaan |
+|---|---|
+| `npm run db:siapkan` | Sekali saja: menyiapkan database lokal dan `.env.local` |
+| `npm run db:nyala` | Menyalakan database lokal |
+| `npm run akun:admin-pertama -- "Nama" email` | Membuat admin pertama dan tautan undangannya |
+| `npm run dev:dasbor` | Server pengembangan dasbor |
 
 ## Struktur kode
 
@@ -95,6 +107,9 @@ src/
     koleksi/      data, daftar, pencarian, dan halaman koleksi
     tampilan/     tombol Aa: tema, warna, ukuran huruf, dan gerak
     pwa/          tombol pasang ke layar HP
+    akun/         login dua langkah, undangan, peran, dan kelola akun petugas
+    riwayat/      catatan perubahan di dasbor
+    dasbor/       kerangka dan menu dasbor
   bersama/        dipakai lebih dari satu fitur
     komponen/     logo, tombol, baris info
     foto/         foto resmi dan tempat kosongnya
@@ -103,11 +118,13 @@ src/
     aset/         daftar gambar dan ukurannya
     fonts/        font beserta lisensinya
     teks/         semua salinan antarmuka
-    keamanan/     Content Security Policy dan header keamanan
+    keamanan/     Content Security Policy, header keamanan, dan pemisah dasbor
+    database/     skema dan koneksi PostgreSQL
   proxy.ts        memasang header keamanan di setiap permintaan halaman
 public/           logo, ikon, dan skrip tema awal
-scripts/          pembuatan kode QR, font, logo, dan ikon
-tests/            tes unit (unit/) dan tes browser (e2e/), dikelompokkan per fitur
+drizzle/          migrasi database
+scripts/          kode QR, font, logo, ikon, database, dan akun admin pertama
+tests/            tes unit (unit/), integrasi (integrasi/), dan browser (e2e/), dikelompokkan per fitur
 ```
 
 ## Yang dijaga oleh tes
@@ -116,6 +133,7 @@ tests/            tes unit (unit/) dan tes browser (e2e/), dikelompokkan per fit
 - **Huruf besar:** pada ukuran 200% di layar 360 px, halaman tidak bergeser ke samping dan target sentuh tetap minimal 44 px.
 - **Ukuran:** Beranda harus di bawah 1 MB.
 - **Keamanan:** halaman memakai CSP dengan nonce, tanpa `unsafe-inline` dan `unsafe-eval` di produksi.
+- **Dasbor:** tidak bisa dibuka dari situs pengunjung. Sesi dan peran diperiksa di server pada setiap halaman dan tindakan.
 
 SIGER tidak memakai analytics pihak ketiga dan tidak melacak pengunjung.
 
@@ -127,7 +145,7 @@ Untuk mengubah kode:
 
 1. Buka issue dulu supaya perubahannya bisa dibahas. Fitur versi pertama sudah disepakati dengan museum, jadi fitur baru di luar tabel di atas belum bisa diterima.
 2. Fork repo ini dan buat branch, misalnya `fitur/nama-fitur` atau `fix/nama-masalah`.
-3. Jalankan `npm run lint`, `npm run typecheck`, `npm test`, dan `npm run test:e2e`.
+3. Jalankan `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:integrasi`, dan `npm run test:e2e`.
 4. Kirim pull request ke `main`. Sertakan tangkapan layar bila tampilannya berubah.
 
 Jangan memasukkan kunci API, file `.env`, atau foto koleksi tanpa izin pemiliknya.
