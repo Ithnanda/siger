@@ -7,4 +7,4 @@ if (!alamatUji || new URL(alamatUji).pathname !== "/siger_uji") {
   throw new Error("Tes integrasi hanya boleh memakai database siger_uji. Jalankan npm run db:siapkan dan db:nyala.");
 }
 process.env.SIGER_DB_APLIKASI = alamatUji;
-process.env.SIGER_PINTU = "dasbor";
+process.env.SIGER_ALAMAT_SITUS = "http://localhost:3000";

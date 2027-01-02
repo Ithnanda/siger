@@ -7,10 +7,10 @@ import { z } from "zod";
 const isian = z
   .tuple([z.string().trim().min(1).max(100), z.email().toLowerCase()])
   .safeParse(process.argv.slice(2));
-const { SIGER_DB_APLIKASI: database, SIGER_ALAMAT_DASBOR: dasbor } = process.env;
-if (!isian.success || !database || !dasbor) {
+const { SIGER_DB_APLIKASI: database, SIGER_ALAMAT_SITUS: situs } = process.env;
+if (!isian.success || !database || !situs) {
   console.error('Pakai: npm run akun:admin-pertama -- "Nama Lengkap" email@contoh.id');
-  console.error("Variabel SIGER_DB_APLIKASI dan SIGER_ALAMAT_DASBOR harus terisi.");
+  console.error("Variabel SIGER_DB_APLIKASI dan SIGER_ALAMAT_SITUS harus terisi.");
   process.exit(1);
 }
 
@@ -37,7 +37,7 @@ try {
     );
     await klien.query("COMMIT");
     console.log(`Akun dibuat. Buka tautan ini dalam 24 jam untuk membuat kata sandi:`);
-    console.log(new URL(`/admin/undangan/${token}`, dasbor).href);
+    console.log(new URL(`/admin/undangan/${token}`, situs).href);
   }
 } finally {
   await klien.end();

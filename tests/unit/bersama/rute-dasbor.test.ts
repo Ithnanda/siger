@@ -1,15 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bacaPintu, ruteDasbor } from "@/bersama/keamanan/pintu";
-
-describe("bacaPintu", () => {
-  it("membuka dasbor hanya untuk nilai yang persis", () => {
-    expect(bacaPintu("dasbor")).toBe("dasbor");
-  });
-
-  it.each([undefined, "", "Dasbor", "dashboard", " dasbor"])("menganggap %j sebagai publik", (nilai) => {
-    expect(bacaPintu(nilai)).toBe("publik");
-  });
-});
+import { ruteDasbor } from "@/bersama/keamanan/rute-dasbor";
 
 describe("ruteDasbor", () => {
   it.each(["/admin", "/admin/akun", "/api/auth", "/api/auth/sign-in/email"])("mengenali %s", (alamat) => {

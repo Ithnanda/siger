@@ -1,7 +1,6 @@
 import "server-only";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
-import { bacaPintu } from "@/bersama/keamanan/pintu";
 import { ambilAuth } from "./auth";
 import { bacaPeran, type Peran } from "./peran";
 
@@ -13,9 +12,6 @@ export type Keadaan =
 
 // Akun dibaca dari database setiap kali, jadi akun yang dinonaktifkan atau berganti peran langsung terasa.
 export async function periksaSesi(header: Headers): Promise<Keadaan> {
-  // Server action bisa dikirim ke alamat mana pun, termasuk server publik.
-  if (bacaPintu(process.env.SIGER_PINTU) !== "dasbor") return { jenis: "ditolak" };
-
   // Perpanjangan di sini hanya sampai ke database, cookie-nya hilang. Itu tugas PenyegarSesi.
   const sesi = await ambilAuth().api.getSession({ headers: header, query: { disableRefresh: true } });
   const peran = bacaPeran(sesi?.user.peran);

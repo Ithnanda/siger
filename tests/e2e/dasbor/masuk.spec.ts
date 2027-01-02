@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { kodeTotp } from "../../bantu/totp";
+import { kodeTotp } from "../../../scripts/akun/totp";
 import { buatAkunE2e, buatUndanganE2e, masukCepat, pakaiIpSendiri, SANDI } from "./bantu";
 
 test.beforeEach(({ page }) => pakaiIpSendiri(page));

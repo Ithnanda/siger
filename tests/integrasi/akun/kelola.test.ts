@@ -30,7 +30,7 @@ describe("buatAkun", () => {
     const admin = await petugas("admin");
     const hasil = await buatAkun(admin, { nama: "Sari", email: "Sari@Uji.ID", peran: "staf" });
     if (!hasil.ok || !hasil.tautan) throw new Error("Tautan tidak dibuat.");
-    expect(hasil.tautan).toMatch(/^http:\/\/localhost:3001\/admin\/undangan\//);
+    expect(hasil.tautan).toMatch(/^http:\/\/localhost:3000\/admin\/undangan\//);
     expect(await pakaiUndangan(tokenDari(hasil.tautan), "kata-sandi-yang-baru")).toBe("berhasil");
     expect((await new PerambanUji().masuk("sari@uji.id", "kata-sandi-yang-baru")).status).toBe(200);
     const { baris } = await ambilRiwayat({ halaman: 1 });

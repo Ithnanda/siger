@@ -85,14 +85,14 @@ Sebelum tes browser pertama, pasang Chromium dengan `npx playwright install chro
 
 ### Dasbor petugas
 
-Dasbor berjalan sebagai server terpisah. Di situs pengunjung, semua alamatnya dijawab 404. Dasbor, tes integrasi, dan tes browser dasbor butuh PostgreSQL 18; cara menyiapkannya ada di [`scripts/database`](../scripts/database/README.md).
+Dasbor ikut situs yang sama di `/admin`, tetapi halaman pengunjung tidak menautkannya. Semua isinya butuh login dan kode dua langkah. Dasbor, tes integrasi, dan tes browser dasbor butuh PostgreSQL 18; cara menyiapkannya ada di [`scripts/database`](../scripts/database/README.md).
 
 | Perintah | Kegunaan |
 |---|---|
 | `npm run db:siapkan` | Sekali saja: menyiapkan database lokal dan `.env.local` |
 | `npm run db:nyala` | Menyalakan database lokal |
+| `npm run akun:contoh` | Membuat akun contoh di database lokal dan mencetak kata sandi serta kodenya |
 | `npm run akun:admin-pertama -- "Nama" email` | Membuat admin pertama dan tautan undangannya |
-| `npm run dev:dasbor` | Server pengembangan dasbor |
 
 ## Struktur kode
 
@@ -118,12 +118,12 @@ src/
     aset/         daftar gambar dan ukurannya
     fonts/        font beserta lisensinya
     teks/         semua salinan antarmuka
-    keamanan/     Content Security Policy, header keamanan, dan pemisah dasbor
+    keamanan/     Content Security Policy, dan header keamanan
     database/     skema dan koneksi PostgreSQL
   proxy.ts        memasang header keamanan di setiap permintaan halaman
 public/           logo, ikon, dan skrip tema awal
 drizzle/          migrasi database
-scripts/          kode QR, font, logo, ikon, database, dan akun admin pertama
+scripts/          kode QR, font, logo, ikon, database, dan akun petugas
 tests/            tes unit (unit/), integrasi (integrasi/), dan browser (e2e/), dikelompokkan per fitur
 ```
 
@@ -133,7 +133,7 @@ tests/            tes unit (unit/), integrasi (integrasi/), dan browser (e2e/), 
 - **Huruf besar:** pada ukuran 200% di layar 360 px, halaman tidak bergeser ke samping dan target sentuh tetap minimal 44 px.
 - **Ukuran:** Beranda harus di bawah 1 MB.
 - **Keamanan:** halaman memakai CSP dengan nonce, tanpa `unsafe-inline` dan `unsafe-eval` di produksi.
-- **Dasbor:** tidak bisa dibuka dari situs pengunjung. Sesi dan peran diperiksa di server pada setiap halaman dan tindakan.
+- **Dasbor:** halaman pengunjung tidak menyebut atau menautkan dasbor, dan mesin pencari dilarang mengindeksnya. Sesi dan peran diperiksa di server pada setiap halaman dan tindakan.
 
 SIGER tidak memakai analytics pihak ketiga dan tidak melacak pengunjung.
 

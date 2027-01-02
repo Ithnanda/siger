@@ -68,7 +68,7 @@ const isiEnv = [
   `SIGER_DB_UJI_APLIKASI=${alamat("siger_app", sandiApp, "siger_uji")}`,
   `SIGER_DB_UJI_MIGRASI=${alamat("siger_pemilik", sandiPemilik, "siger_uji")}`,
   `SIGER_AUTH_RAHASIA=${randomBytes(32).toString("base64url")}`,
-  "SIGER_ALAMAT_DASBOR=http://localhost:3001",
+  "SIGER_ALAMAT_SITUS=http://localhost:3000",
   "",
 ].join("\n");
 appendFileSync(FILE_ENV, isiEnv, { mode: 0o600 });

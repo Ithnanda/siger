@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { ambilDb } from "@/bersama/database/koneksi";
 import { account, session, twoFactor } from "@/bersama/database/skema";
-import { kodeTotp } from "../../bantu/totp";
+import { kodeTotp } from "../../../scripts/akun/totp";
 import { buatAkunUji, PerambanUji, SANDI } from "../bantu/akun";
 import { kosongkan } from "../bantu/data";
 

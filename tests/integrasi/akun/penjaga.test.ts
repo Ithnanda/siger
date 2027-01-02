@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { ambilDb } from "@/bersama/database/koneksi";
 import { session, user } from "@/bersama/database/skema";
 import { periksaSesi } from "@/fitur/akun/penjaga";
@@ -7,7 +7,6 @@ import { buatAkunUji, PerambanUji } from "../bantu/akun";
 import { kosongkan } from "../bantu/data";
 
 beforeEach(kosongkan);
-afterEach(() => vi.unstubAllEnvs());
 
 async function masukLengkap(peran: "staf" | "admin" = "staf") {
   const akun = await buatAkunUji({ peran });
@@ -62,11 +61,5 @@ describe("periksaSesi", () => {
     await periksaSesi(peramban.headers);
     const kue = (await peramban.kirim("/get-session")).headers.getSetCookie().join();
     expect(kue).toMatch(/session_token=[^,]*max-age=28800/i);
-  });
-
-  it("menolak cookie sah di server publik", async () => {
-    const { peramban } = await masukLengkap("admin");
-    vi.stubEnv("SIGER_PINTU", "");
-    expect(await periksaSesi(peramban.headers)).toEqual({ jenis: "ditolak" });
   });
 });

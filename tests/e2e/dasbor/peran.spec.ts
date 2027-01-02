@@ -32,7 +32,7 @@ test("admin menambah akun, mengubahnya, dan semuanya tercatat di Riwayat", async
   await page.getByLabel("Email").fill(`baru-${admin.email}`);
   await page.getByRole("button", { name: "Buat akun" }).click();
   await expect(page.getByText(`Akun ${nama} dibuat.`)).toBeVisible();
-  await expect(page.getByText(/^http:\/\/localhost:3101\/admin\/undangan\//)).toBeVisible();
+  await expect(page.getByText(/^http:\/\/localhost:3100\/admin\/undangan\//)).toBeVisible();
 
   await page.getByRole("link", { name: "Kembali ke daftar akun" }).click();
   await page.getByRole("link", { name: `Kelola ${nama}` }).click();
@@ -97,7 +97,7 @@ test("di layar sempit menu dibuka dengan tombol dan tertutup setelah pindah hala
 
 test("atur ulang dua langkah memberi kabar dan mengeluarkan petugasnya", async ({ page, browser }) => {
   const [admin, staf] = await Promise.all([buatAkunE2e("admin"), buatAkunE2e("staf")]);
-  const lain = await (await browser.newContext({ baseURL: "http://localhost:3101" })).newPage();
+  const lain = await (await browser.newContext({ baseURL: "http://localhost:3100" })).newPage();
   await masukCepat(lain, staf);
   await masukCepat(page, admin);
   await page.goto(`/admin/akun/${staf.id}`);

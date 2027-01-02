@@ -13,21 +13,22 @@ Di laptop, SIGER memakai klaster PostgreSQL sendiri di `C:\siger-aset\database`,
 `siger_pemilik` hanya untuk migrasi. Aplikasi memakai `siger_app`, yang tidak bisa mengubah struktur tabel dan hanya bisa membaca serta menambah baris di `log_audit`.
 Tabel baru perlu `GRANT` sendiri di migrasinya.
 
-## Membuka dasbor pertama kali
+## Mencoba dasbor di laptop
 
 1. `npm run db:nyala`
-2. `npm run akun:admin-pertama -- "Nama Lengkap" email@contoh.id`, lalu simpan tautan yang tercetak. Tautan berlaku 24 jam.
-3. `npm run dev:dasbor`
-4. Buka tautan tadi, buat kata sandi, lalu pasang kode dua langkah. Simpan kode cadangannya.
+2. `npm run dev`
+3. `npm run akun:contoh`, lalu buka alamat yang tercetak dan masuk dengan email, kata sandi, dan kode di situ.
 
-Akun berikutnya dibuat dari menu Akun di dasbor.
+Akun contoh hanya bisa dibuat di `siger_dev` di laptop. Kata sandinya diturunkan dari `SIGER_AUTH_RAHASIA`, jadi berbeda di setiap laptop. Kode berganti setiap 30 detik; jalankan perintahnya lagi untuk kode baru. Perintah ini juga mengembalikan ketiga akun ke keadaan awal.
+
+## Admin sungguhan pertama
+
+`npm run akun:admin-pertama -- "Nama Lengkap" email@contoh.id` mencetak tautan undangan yang berlaku 24 jam. Buka tautannya, buat kata sandi, lalu pasang kode dua langkah dan simpan kode cadangannya. Perintah ini menolak bila sudah ada admin aktif, termasuk admin contoh. Akun berikutnya dibuat dari menu Akun di dasbor.
 
 ## Syarat pemasangan di VPS
 
-- Satu build, dua proses `next start`. Proses dasbor memakai `SIGER_PINTU=dasbor`; proses publik tidak memakai variabel itu.
-- Proses publik tidak diberi `SIGER_DB_APLIKASI`, `SIGER_AUTH_RAHASIA`, maupun `SIGER_ALAMAT_DASBOR`.
-- `SIGER_ALAMAT_DASBOR` memakai `https://`, supaya cookie sesi hanya dikirim lewat HTTPS.
-- Kedua proses hanya mendengarkan di `127.0.0.1`. Yang terbuka ke internet hanya reverse proxy.
+- `SIGER_ALAMAT_SITUS` memakai `https://`, supaya cookie sesi hanya dikirim lewat HTTPS.
+- Aplikasi hanya mendengarkan di `127.0.0.1`. Yang terbuka ke internet hanya reverse proxy.
 - Reverse proxy wajib **menimpa** `X-Real-IP` dengan alamat pengunjung sebenarnya. Batas percobaan login memakai header ini; bila kiriman pengunjung diteruskan begitu saja, batas itu bisa dilewati.
-- Alamat dasbor tidak ditulis di repo, README, atau pesan commit.
-- `siger_pemilik` hanya dipakai saat migrasi dan tidak ada di env kedua proses.
+- `siger_pemilik` hanya dipakai saat migrasi dan tidak ada di env aplikasi.
+- Jangan memakai nama database `siger_dev` di VPS: nama itu yang mengizinkan akun contoh.

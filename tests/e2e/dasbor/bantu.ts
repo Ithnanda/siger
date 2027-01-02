@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 import { hashPassword, symmetricEncrypt } from "better-auth/crypto";
 import pg from "pg";
-import { kodeTotp } from "../../bantu/totp";
+import { kodeTotp } from "../../../scripts/akun/totp";
 
 export const SANDI = "sandi-uji-yang-panjang";
 export type Peran = "staf" | "kurator" | "admin";
@@ -70,7 +70,7 @@ export async function pakaiIpSendiri(page: Page): Promise<void> {
 
 export async function masukCepat(page: Page, akun: AkunE2e): Promise<void> {
   await pakaiIpSendiri(page);
-  const headers = { origin: "http://localhost:3101" };
+  const headers = { origin: "http://localhost:3100" };
   const satu = await page.request.post("/api/auth/sign-in/email", { headers, data: { email: akun.email, password: SANDI } });
   expect(satu.status()).toBe(200);
   const dua = await page.request.post("/api/auth/two-factor/verify-totp", {

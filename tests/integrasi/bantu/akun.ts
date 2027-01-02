@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { ambilDb } from "@/bersama/database/koneksi";
 import { account, user } from "@/bersama/database/skema";
 import { ambilAuth } from "@/fitur/akun/auth";
-import { kodeTotp } from "../../bantu/totp";
+import { kodeTotp } from "../../../scripts/akun/totp";
 
 export const SANDI = "sandi-uji-yang-panjang";
 
@@ -30,7 +30,7 @@ export class PerambanUji {
   constructor(private ip = `10.0.${Math.floor(++nomorIp / 250)}.${(nomorIp % 250) + 1}`) {}
 
   get headers(): Headers {
-    const headers = new Headers({ "x-real-ip": this.ip, origin: "http://localhost:3001" });
+    const headers = new Headers({ "x-real-ip": this.ip, origin: "http://localhost:3000" });
     if (this.kue.size > 0) headers.set("cookie", [...this.kue].map(([k, v]) => `${k}=${v}`).join("; "));
     return headers;
   }
@@ -39,7 +39,7 @@ export class PerambanUji {
     const headers = this.headers;
     if (isi) headers.set("content-type", "application/json");
     const jawaban = await ambilAuth().handler(
-      new Request(`http://localhost:3001/api/auth${jalur}`, {
+      new Request(`http://localhost:3000/api/auth${jalur}`, {
         method: isi ? "POST" : "GET",
         headers,
         body: isi && JSON.stringify(isi),

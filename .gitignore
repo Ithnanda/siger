@@ -1,7 +1,6 @@
 # Dependensi dan hasil build
 node_modules/
 .next/
-.next-dasbor/
 out/
 build/
 coverage/
