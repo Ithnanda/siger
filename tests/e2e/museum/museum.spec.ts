@@ -15,11 +15,13 @@ test("judul halaman dan urutan bagian", async ({ page }) => {
   ]);
 });
 
-test("ruang pamer bernomor tanpa tautan sampai F4", async ({ page }) => {
+test("ruang pamer bernomor dan menuju koleksi di ruang itu", async ({ page }) => {
   const ruang = page.getByRole("region", { name: "Ruang pamer" });
-  await expect(ruang.getByRole("list").getByRole("listitem")).toHaveCount(2);
-  await expect(ruang.getByText(/^\d\d$/)).toHaveText(["01", "02"]);
-  await expect(ruang.locator("a")).toHaveCount(0);
+  await expect(ruang.getByRole("list").getByRole("listitem")).toHaveCount(5);
+  await expect(ruang.getByText(/^\d\d$/)).toHaveText(["01", "02", "03", "04", "05"]);
+  await ruang.getByRole("link", { name: "Seni Rupa" }).click();
+  await expect(page).toHaveURL("/koleksi?ruang=seni-rupa");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Seni Rupa"]);
 });
 
 test("info kunjungan berupa daftar istilah", async ({ page }) => {

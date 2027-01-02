@@ -26,7 +26,7 @@ async function periksa(page: Page) {
 }
 
 for (const { tema, warna } of TAMPILAN) {
-  for (const alamat of ["/", "/museum", "/tidak-ada"]) {
+  for (const alamat of ["/", "/museum", "/koleksi", "/koleksi/siger-pepadun", "/tidak-ada"]) {
     test(`${alamat} lolos WCAG 2.2 AA di tema ${tema}, warna ${warna}`, async ({ page }) => {
       await pasangTampilan(page, tema, warna);
       await page.goto(alamat);

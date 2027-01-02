@@ -18,7 +18,7 @@ Lewat browser HP, tanpa memasang aplikasi dan tanpa akun.
 
 [Status fitur](#status-fitur) · [Menjalankan](#menjalankan-di-komputer) · [Struktur kode](#struktur-kode) · [Berkontribusi](#berkontribusi) · [English](#english)
 
-<img src="readme/beranda-web.png" alt="Beranda SIGER di layar komputer: judul Museum Lampung di kiri, foto siger perak di atas kain tapis di kanan" width="860">
+<img src="readme/beranda-web.png" alt="Beranda SIGER di layar komputer: judul Museum Lampung di kiri, tempat foto resmi museum di kanan" width="860">
 
 </div>
 
@@ -38,15 +38,15 @@ Tombol **Aa** ada di setiap halaman dan menjadi elemen fokus pertama. Pengunjung
 
 ## Status fitur
 
-SIGER belum dirilis. Sebagian isi museum masih berupa penanda dalam kurung siku, misalnya `[Jam buka dari museum]`.
+SIGER belum dirilis. Sebagian isi museum masih berupa penanda dalam kurung siku, misalnya `[Jam buka dari museum]`. Nama dan ruang koleksi masih contoh.
 
 | Fitur | Status |
 |---|---|
 | Beranda dan halaman Tentang Museum | Selesai, menunggu isi dari museum |
 | Tema, warna, ukuran huruf, dan gerak lewat tombol Aa | Selesai |
 | Pemasangan ke layar HP (PWA) | Selesai |
-| Halaman koleksi dan kode QR | Berikutnya |
-| AR, dengan tampilan 3D untuk HP yang tidak mendukung AR | Direncanakan |
+| Daftar koleksi, halaman koleksi, dan kode QR | Selesai, menunggu foto dan cerita dari museum |
+| AR, dengan tampilan 3D untuk HP yang tidak mendukung AR | Berikutnya |
 | Animasi dengan subtitle | Direncanakan |
 | Pemandu suara dan transkrip | Direncanakan |
 | Tanya AI, hanya menjawab dari catatan kurator | Direncanakan |
@@ -57,7 +57,7 @@ SIGER belum dirilis. Sebagian isi museum masih berupa penanda dalam kurung siku,
 
 ## Menjalankan di komputer
 
-Butuh [Node.js](https://nodejs.org) 22.12 atau yang lebih baru di versi 22, dan npm.
+Butuh [Node.js](https://nodejs.org) 22.18 atau yang lebih baru di versi 22, dan npm.
 
 ```bash
 git clone https://github.com/Ithnanda/siger.git
@@ -77,6 +77,7 @@ Buka <http://localhost:3000>. Saat ini belum ada variabel lingkungan yang perlu 
 | `npm run typecheck` | Pemeriksaan tipe TypeScript |
 | `npm test` | Tes unit dengan Vitest |
 | `npm run test:e2e` | Tes browser dengan Playwright |
+| `npm run qr -- https://alamat-situs` | Membuat kode QR untuk setiap koleksi |
 | `npm run audit` | Pemeriksaan celah keamanan dependensi |
 
 Sebelum tes browser pertama, pasang Chromium dengan `npx playwright install chromium`.
@@ -91,11 +92,12 @@ src/
   fitur/          satu folder per fitur
     beranda/      bagian-bagian halaman Beranda
     museum/       isi museum (divalidasi dengan Zod) dan info kunjungan
-    koleksi/      kartu koleksi
+    koleksi/      data, daftar, pencarian, dan halaman koleksi
     tampilan/     tombol Aa: tema, warna, ukuran huruf, dan gerak
     pwa/          tombol pasang ke layar HP
   bersama/        dipakai lebih dari satu fitur
-    komponen/     logo, tombol, tempat foto, baris info
+    komponen/     logo, tombol, baris info
+    foto/         foto resmi dan tempat kosongnya
     tata-letak/   kepala, navigasi, dan kaki halaman
     ikon/         ikon antarmuka
     aset/         daftar gambar dan ukurannya
@@ -103,8 +105,8 @@ src/
     teks/         semua salinan antarmuka
     keamanan/     Content Security Policy dan header keamanan
   proxy.ts        memasang header keamanan di setiap permintaan halaman
-public/           logo, foto, ikon, dan skrip tema awal
-scripts/          langkah pembuatan font, foto, logo, dan ikon
+public/           logo, ikon, dan skrip tema awal
+scripts/          pembuatan kode QR, font, logo, dan ikon
 tests/            tes unit (unit/) dan tes browser (e2e/), dikelompokkan per fitur
 ```
 
@@ -134,7 +136,6 @@ Jangan memasukkan kunci API, file `.env`, atau foto koleksi tanpa izin pemilikny
 
 Lisensi untuk kode belum ditetapkan. Sampai file `LICENSE` ditambahkan, hak cipta kode tetap pada pembuatnya. Aset berikut punya ketentuan sendiri:
 
-- **Foto siger:** ["Etnografika Museum Lampung (10)"](https://commons.wikimedia.org/wiki/File:Etnografika_Museum_Lampung_(10).jpg) karya Xiangliangzai, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id), dipotong dan diperkecil. Foto ini juga tampil di tangkapan layar di atas. Rinciannya ada di [`public/foto/LISENSI.md`](../public/foto/LISENSI.md).
 - **Font:** Instrument Serif dan Atkinson Hyperlegible Next, SIL Open Font License 1.1. Salinan lisensinya ada di [`src/bersama/fonts`](../src/bersama/fonts).
 - **Logo SIGER:** identitas proyek ini, tidak untuk dipakai di proyek lain.
 
@@ -144,4 +145,4 @@ Didukung Dana Indonesiana, Dana Abadi Kebudayaan 2026.
 
 SIGER is a web-based guide for Museum Lampung in Indonesia. Visitors will scan a QR code on an artefact label to view the object in AR, watch a short animation, and listen to its story in the browser, with no app install or account.
 
-The project is in development. The home page, the museum page, and the display settings (themes, colours, text size, reduced motion) work today. Collection pages with QR codes come next. To run it, use Node.js 22.12 or later in the 22 line, then `npm ci` and `npm run dev`. Issues in English are welcome.
+The project is in development. The home page, the museum page, collection pages with search and QR codes, and the display settings (themes, colours, text size, reduced motion) work today. AR comes next. To run it, use Node.js 22.18 or later in the 22 line, then `npm ci` and `npm run dev`. Issues in English are welcome.

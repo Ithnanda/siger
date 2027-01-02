@@ -11,6 +11,16 @@ export const JALUR_IKON = {
       d: "M4 12 L16 5 L28 12 Z M8 15 L8 24 M13 15 L13 24 M19 15 L19 24 M24 15 L24 24 M4 27 L28 27",
     },
   ],
+  koleksi: [
+    {
+      jenis: "jalur",
+      d: "M12 5 L20 5 M13 5 L13 9 C8 11 6 15 6 18 C6 23 10 27 12 27 L20 27 C22 27 26 23 26 18 C26 15 24 11 19 9 L19 5 M6.5 16 L25.5 16",
+    },
+  ],
+  cari: [
+    { jenis: "lingkaran", cx: 14, cy: 14, r: 8.5 },
+    { jenis: "jalur", d: "M20.5 20.5 L27 27" },
+  ],
   qr: [
     {
       jenis: "jalur",
@@ -32,7 +42,6 @@ export const JALUR_IKON = {
     { jenis: "jalur", d: "M16 28 C16 28 7 19.5 7 13 C7 8 11 4 16 4 C21 4 25 8 25 13 C25 19.5 16 28 16 28 Z" },
     { jenis: "lingkaran", cx: 16, cy: 13, r: 3 },
   ],
-  panahBawah: [{ jenis: "jalur", d: "M16 6 L16 26 M8 18 L16 26 L24 18" }],
   panahKanan: [{ jenis: "jalur", d: "M6 16 L26 16 M18 8 L26 16 L18 24" }],
   gambar: [
     { jenis: "jalur", d: "M8 5 L24 5 C26 5 27 6 27 8 L27 24 C27 26 26 27 24 27 L8 27 C6 27 5 26 5 24 L5 8 C5 6 6 5 8 5 Z M9 27 L20 16 L27 22" },

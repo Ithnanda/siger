@@ -20,11 +20,10 @@ export function Pembuka() {
         </h1>
         <p className="masuk jeda-2 max-w-[34ch] text-teks-2">{infoMuseum.pengantarBeranda}</p>
         <div className="masuk jeda-3 mt-2 flex flex-wrap gap-3">
-          {/* Panah ke bawah: tombol ini menggulir halaman, bukan membuka halaman lain. */}
-          <a href="#koleksi-unggulan" className={kelasTombol("utama")}>
-            {teks.beranda.keKoleksiUnggulan}
-            <Ikon nama="panahBawah" className="size-5 shrink-0" />
-          </a>
+          <Link href="/koleksi" className={kelasTombol("utama")}>
+            <Ikon nama="cari" className="size-5 shrink-0" />
+            {teks.beranda.cariKoleksi}
+          </Link>
           {/* Pembungkus karena kelas tombol sudah memakai inline-flex, yang mengalahkan hidden. */}
           <div className="hidden dua-kolom:block">
             <Link href="/museum" className={kelasTombol("kedua")}>
