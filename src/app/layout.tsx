@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { fontIsi, fontJudul } from "@/fonts";
-import { KakiHalaman } from "@/komponen/tata-letak/KakiHalaman";
-import { KepalaHalaman } from "@/komponen/tata-letak/KepalaHalaman";
-import { PenandaPindah } from "@/komponen/tata-letak/PenandaPindah";
+import { fontIsi, fontJudul } from "@/bersama/fonts";
+import { KakiHalaman } from "@/bersama/tata-letak/KakiHalaman";
+import { KepalaHalaman } from "@/bersama/tata-letak/KepalaHalaman";
+import { PenandaPindah } from "@/bersama/tata-letak/PenandaPindah";
 import "./globals.css";
 
 export const metadata: Metadata = {

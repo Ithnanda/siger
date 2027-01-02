@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Ikon } from "@/komponen/ikon/Ikon";
-import { InfoKunjungan } from "@/komponen/InfoKunjungan";
-import { TempatFoto } from "@/komponen/TempatFoto";
-import { IsiHalaman } from "@/komponen/tata-letak/IsiHalaman";
-import { JARAK_BAGIAN, JUDUL_BAGIAN, JUDUL_KARTU, SAPAAN, WADAH } from "@/komponen/tata-letak/kelas";
-import { infoMuseum } from "@/konten/museum";
-import { teks } from "@/teks/id";
+import { Ikon } from "@/bersama/ikon/Ikon";
+import { InfoKunjungan } from "@/fitur/museum/InfoKunjungan";
+import { TempatFoto } from "@/bersama/komponen/TempatFoto";
+import { IsiHalaman } from "@/bersama/tata-letak/IsiHalaman";
+import { JARAK_BAGIAN, JUDUL_BAGIAN, JUDUL_KARTU, SAPAAN, WADAH } from "@/bersama/tata-letak/kelas";
+import { infoMuseum } from "@/fitur/museum/isi";
+import { teks } from "@/bersama/teks/id";
 
 export const metadata: Metadata = {
   title: "Tentang Museum Lampung, SIGER",

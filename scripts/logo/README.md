@@ -10,4 +10,4 @@ py -3.13 scripts/logo/olah-logo.py "docs/Assets/Judul (3).png" public/logo   # b
 - `kata-terang.png`: sama, untuk tema Redup dan Kontras tinggi.
 - `penuh-terang.png`: dengan tagline, untuk kaki halaman yang selalu gelap.
 
-Bila ukurannya berubah, sesuaikan `src/aset/gambar.ts` (diperiksa `tests/unit/gambar.test.tsx`).
+Bila ukurannya berubah, sesuaikan `src/bersama/aset/gambar.ts` (diperiksa `tests/unit/bersama/gambar.test.tsx`).

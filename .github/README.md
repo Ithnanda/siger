@@ -87,16 +87,25 @@ Nama file dan variabel memakai bahasa Indonesia.
 
 ```text
 src/
-  app/          halaman, manifest PWA, dan token desain (globals.css)
-  komponen/     komponen antarmuka: beranda, tata letak, ikon
-  konten/       isi museum, divalidasi dengan Zod
-  teks/         semua salinan antarmuka
-  tampilan/     pengaturan tema, warna, ukuran huruf, dan gerak
-  keamanan/     Content Security Policy dan header keamanan
-  proxy.ts      memasang header keamanan di setiap permintaan halaman
-public/         logo, foto, ikon, dan skrip tema awal
-scripts/        langkah pembuatan font, foto, logo, dan ikon
-tests/          tes unit dan tes browser
+  app/            rute halaman, manifest PWA, dan token desain (globals.css)
+  fitur/          satu folder per fitur
+    beranda/      bagian-bagian halaman Beranda
+    museum/       isi museum (divalidasi dengan Zod) dan info kunjungan
+    koleksi/      kartu koleksi
+    tampilan/     tombol Aa: tema, warna, ukuran huruf, dan gerak
+    pwa/          tombol pasang ke layar HP
+  bersama/        dipakai lebih dari satu fitur
+    komponen/     logo, tombol, tempat foto, baris info
+    tata-letak/   kepala, navigasi, dan kaki halaman
+    ikon/         ikon antarmuka
+    aset/         daftar gambar dan ukurannya
+    fonts/        font beserta lisensinya
+    teks/         semua salinan antarmuka
+    keamanan/     Content Security Policy dan header keamanan
+  proxy.ts        memasang header keamanan di setiap permintaan halaman
+public/           logo, foto, ikon, dan skrip tema awal
+scripts/          langkah pembuatan font, foto, logo, dan ikon
+tests/            tes unit (unit/) dan tes browser (e2e/), dikelompokkan per fitur
 ```
 
 ## Yang dijaga oleh tes
@@ -126,7 +135,7 @@ Jangan memasukkan kunci API, file `.env`, atau foto koleksi tanpa izin pemilikny
 Lisensi untuk kode belum ditetapkan. Sampai file `LICENSE` ditambahkan, hak cipta kode tetap pada pembuatnya. Aset berikut punya ketentuan sendiri:
 
 - **Foto siger:** ["Etnografika Museum Lampung (10)"](https://commons.wikimedia.org/wiki/File:Etnografika_Museum_Lampung_(10).jpg) karya Xiangliangzai, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id), dipotong dan diperkecil. Foto ini juga tampil di tangkapan layar di atas. Rinciannya ada di [`public/foto/LISENSI.md`](../public/foto/LISENSI.md).
-- **Font:** Instrument Serif dan Atkinson Hyperlegible Next, SIL Open Font License 1.1. Salinan lisensinya ada di [`src/fonts`](../src/fonts).
+- **Font:** Instrument Serif dan Atkinson Hyperlegible Next, SIL Open Font License 1.1. Salinan lisensinya ada di [`src/bersama/fonts`](../src/bersama/fonts).
 - **Logo SIGER:** identitas proyek ini, tidak untuk dipakai di proyek lain.
 
 Didukung Dana Indonesiana, Dana Abadi Kebudayaan 2026.
