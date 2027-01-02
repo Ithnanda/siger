@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { fontIsi, fontJudul } from "@/bersama/fonts";
-import { KakiHalaman } from "@/bersama/tata-letak/KakiHalaman";
-import { KepalaHalaman } from "@/bersama/tata-letak/KepalaHalaman";
 import { PenandaPindah } from "@/bersama/tata-letak/PenandaPindah";
 import "./globals.css";
 
@@ -22,12 +20,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/tema-awal.js" nonce={nonce} />
       </head>
-      {/* Padding bawah setinggi nav bawah supaya isi terakhir tidak tertutup di HP (tanpa nav bawah di layar pendek). */}
-      <body className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 layar-pendek:pb-0">
+      <body>
         <PenandaPindah />
-        <KepalaHalaman />
         {children}
-        <KakiHalaman />
       </body>
     </html>
   );

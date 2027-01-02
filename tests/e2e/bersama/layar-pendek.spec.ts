@@ -46,7 +46,7 @@ for (const [lebar, tinggi, ukuran] of [
 
     const ukur = await page.evaluate(() => ({
       luap: document.documentElement.scrollWidth - window.innerWidth,
-      padBawah: getComputedStyle(document.body).paddingBottom,
+      padBawah: getComputedStyle(document.querySelector("header")!.parentElement!).paddingBottom,
       scrollPadBawah: getComputedStyle(document.documentElement).scrollPaddingBottom,
     }));
     expect(ukur).toEqual({ luap: 0, padBawah: "0px", scrollPadBawah: "0px" });
