@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Hasil Playwright, dihapus dan dibuat ulang setiap tes browser berjalan.
+    "test-results/**",
+    "playwright-report/**",
     // Skill pihak ketiga yang dipasang lokal (tidak masuk git), bukan kode aplikasi.
     ".claude/skills/**",
   ]),

@@ -17,6 +17,9 @@ next-env.d.ts
 /storage/
 /uploads/
 
+# Kode QR hasil `npm run qr`
+/keluaran-qr/
+
 # Sistem
 .DS_Store
 Thumbs.db

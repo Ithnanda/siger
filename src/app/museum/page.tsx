@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Ikon } from "@/bersama/ikon/Ikon";
 import { InfoKunjungan } from "@/fitur/museum/InfoKunjungan";
-import { TempatFoto } from "@/bersama/komponen/TempatFoto";
+import { TempatFoto } from "@/bersama/foto/TempatFoto";
 import { IsiHalaman } from "@/bersama/tata-letak/IsiHalaman";
 import { JARAK_BAGIAN, JUDUL_BAGIAN, JUDUL_KARTU, SAPAAN, WADAH } from "@/bersama/tata-letak/kelas";
+import { CatatanDemo } from "@/fitur/koleksi/CatatanDemo";
+import { ambilSemuaKoleksi, ambilSemuaRuang } from "@/fitur/koleksi/sumber";
 import { infoMuseum } from "@/fitur/museum/isi";
 import { teks } from "@/bersama/teks/id";
 
@@ -44,7 +47,8 @@ function Kisah() {
   );
 }
 
-function RuangPamer() {
+async function RuangPamer() {
+  const [semuaRuang, koleksi] = await Promise.all([ambilSemuaRuang(), ambilSemuaKoleksi()]);
   return (
     <section aria-labelledby="judul-ruang-pamer-museum" className={`${WADAH} ${JARAK_BAGIAN} ${DUA_KOLOM}`}>
       <div className="gulir">
@@ -52,17 +56,23 @@ function RuangPamer() {
           {teks.museum.ruangPamer}
         </h2>
         <p className="mt-2 text-kecil text-teks-2">{teks.museum.ruangPamerKeterangan}</p>
+        {koleksi.some((k) => k.contoh) && <CatatanDemo className="mt-2" />}
       </div>
-      {/* Belum berupa tautan: daftar koleksi per ruang datang di F4. role="list": Safari menghapus makna daftar
+      {/* role="list": Safari menghapus makna daftar
           bila list-style none; nomornya hiasan karena urutan sudah dibacakan dari <ol>. */}
-      <ol role="list" className="mt-7 grid gap-x-10 gap-y-7 dua-kolom:mt-0 dua-kolom:grid-cols-2">
-        {infoMuseum.ruangPamer.map((ruang, i) => (
-          <li key={`${ruang.nama}-${i}`} className="gulir flex items-baseline gap-4">
+      <ol role="list" className="mt-7 grid gap-x-10 gap-y-7 dua-kolom:mt-0 dua-kolom:grid-cols-[repeat(auto-fill,minmax(min(100%,max(13.5rem,40%)),1fr))]">
+        {semuaRuang.map((ruang, i) => (
+          <li key={ruang.slug} className="gulir flex items-baseline gap-4">
             <span aria-hidden="true" className="shrink-0 font-judul text-[2.25rem] leading-none text-aksen-teks">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="flex min-w-0 flex-col gap-1">
-              <span className={JUDUL_KARTU}>{ruang.nama}</span>
+              <Link
+                href={`/koleksi?ruang=${ruang.slug}`}
+                className={`${JUDUL_KARTU} inline-flex min-h-11 items-center self-start underline decoration-aksen-teks decoration-2 underline-offset-[0.3em]`}
+              >
+                {ruang.nama}
+              </Link>
               <span className="text-kecil text-teks-2">{ruang.tema}</span>
             </span>
           </li>

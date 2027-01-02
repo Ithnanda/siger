@@ -4,7 +4,7 @@ import { BarisInfo } from "@/bersama/komponen/BarisInfo";
 import { Ikon, type NamaIkon } from "@/bersama/ikon/Ikon";
 import { kelasTombol } from "@/bersama/komponen/tombol";
 
-const SEMUA_IKON: NamaIkon[] = ["beranda", "museum", "qr", "jam", "tiket", "lokasi", "panahBawah", "panahKanan", "gambar", "film", "centang", "pasang", "akses"];
+const SEMUA_IKON: NamaIkon[] = ["beranda", "museum", "qr", "jam", "tiket", "lokasi", "koleksi", "cari", "panahKanan", "gambar", "film", "centang", "pasang", "akses"];
 
 describe("Ikon", () => {
   test.each(SEMUA_IKON)("ikon %s tersembunyi dari pembaca layar dan punya gambar", (nama) => {

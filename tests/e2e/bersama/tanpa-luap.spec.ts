@@ -19,14 +19,14 @@ test("tablet 768 px di huruf 200%: tanpa geser ke samping", async ({ page }, inf
   await page.addInitScript(() => {
     window.localStorage.setItem("siger:tampilan", JSON.stringify({ tema: "gading", ukuran: 200 }));
   });
-  for (const alamat of ["/", "/museum"]) {
+  for (const alamat of ["/", "/museum", "/koleksi", "/koleksi/piring-arab"]) {
     await page.goto(alamat);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), alamat).toBe(768);
   }
 });
 
 for (const ukuran of [100, 200]) {
-  for (const alamat of ["/", "/museum", "/tidak-ada"]) {
+  for (const alamat of ["/", "/museum", "/koleksi", "/koleksi/piring-arab", "/tidak-ada"]) {
     test(`${alamat} di huruf ${ukuran}%: tanpa geser ke samping dan target sentuh minimal 44 px`, async ({ page }) => {
       await page.addInitScript((nilai) => {
         window.localStorage.setItem("siger:tampilan", nilai);

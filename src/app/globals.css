@@ -292,6 +292,12 @@ html {
   animation: halaman-masuk 220ms var(--ease-mudah) both;
 }
 
+/* Foto yang ditekan di daftar membesar menjadi foto di etalase halaman koleksinya. */
+::view-transition-group(.foto-koleksi) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-mudah);
+}
+
 /* Pembuka hanya diputar saat SIGER baru dibuka. Penandanya dipasang PenandaPindah dan PanelTampilan. */
 [data-pindah] :is(.masuk, .ungkap) {
   animation: none;

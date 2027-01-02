@@ -21,7 +21,8 @@ const kataTerpotong = (akar: Locator) =>
     const jelajah = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let simpul = jelajah.nextNode(); simpul; simpul = jelajah.nextNode()) {
       if (!simpul.parentElement?.checkVisibility()) continue;
-      for (const kata of (simpul.textContent ?? "").matchAll(/\S+/g)) {
+      // Pindah baris di tanda hubung (asal-usul) wajar, jadi tiap sisinya diperiksa sendiri.
+      for (const kata of (simpul.textContent ?? "").matchAll(/[^\s-]+-?/g)) {
         const rentang = document.createRange();
         rentang.setStart(simpul, kata.index);
         rentang.setEnd(simpul, kata.index + kata[0].length);
@@ -50,13 +51,29 @@ for (const [lebar, ukuran] of [
   [1280, 200],
   [1440, 200],
 ] as const) {
-  for (const alamat of ["/", "/museum"]) {
+  for (const alamat of ["/", "/museum", "/koleksi", "/koleksi/piring-arab"]) {
     test(`${alamat} di layar ${lebar} px, huruf ${ukuran}%: tidak ada kata terpotong atau luapan`, async ({ page }) => {
       await buka(page, alamat, lebar, { tema: "gading", ukuran });
       expect(await kataTerpotong(page.locator("body"))).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(lebar);
     });
   }
+}
+
+for (const alamat of ["/koleksi", "/koleksi/piring-arab"]) {
+  test(`${alamat} di HP 360 px, huruf 200%: nama koleksi, ruang, dan nav tetap utuh`, async ({ page }) => {
+    await buka(page, alamat, 360, { tema: "gading", ukuran: 200 });
+    expect(await kataTerpotong(page.locator("main"))).toEqual([]);
+    const nav = page.getByRole("navigation", { name: "Navigasi utama" });
+    // 740: nav menempel di bawah. 560: layar pendek, nav pindah ke kepala halaman.
+    for (const tinggi of [740, 560]) {
+      await page.setViewportSize({ width: 360, height: tinggi });
+      expect(await kataTerpotong(nav), `tinggi ${tinggi}`).toEqual([]);
+      // Nav menempel (fixed), jadi luapannya tidak menambah lebar halaman dan harus diukur sendiri.
+      const tepi = await nav.getByRole("link").evaluateAll((semua) => semua.map((el) => el.getBoundingClientRect().right));
+      expect(Math.max(...tepi)).toBeLessThanOrEqual(360);
+    }
+  });
 }
 
 test("logo tidak gepeng di layar 360 px dengan huruf 200%", async ({ page }) => {
