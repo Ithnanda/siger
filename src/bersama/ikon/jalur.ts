@@ -27,6 +27,10 @@ export const JALUR_IKON = {
       d: "M5 5 L13 5 L13 13 L5 13 Z M19 5 L27 5 L27 13 L19 13 Z M5 19 L13 19 L13 27 L5 27 Z M19 19 L22 19 L22 22 M27 19 L27 23 M19 26 L19 27 L27 27",
     },
   ],
+  akun: [
+    { jenis: "lingkaran", cx: 16, cy: 11, r: 5 },
+    { jenis: "jalur", d: "M6 27 C7 21 11 19 16 19 C21 19 25 21 26 27" },
+  ],
   jam: [
     { jenis: "lingkaran", cx: 16, cy: 16, r: 11 },
     { jenis: "jalur", d: "M16 10 L16 16 L20 19" },
