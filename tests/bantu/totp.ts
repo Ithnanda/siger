@@ -10,10 +10,11 @@ function dariBase32(teks: string): Buffer {
 }
 
 // TOTP standar (RFC 6238): SHA-1, 30 detik, 6 angka, sama dengan aplikasi autentikator di HP.
-export function kodeTotp(rahasiaBase32: string, sekarang = Date.now()): string {
+export function kodeTotp(rahasia: string | Buffer, sekarang = Date.now()): string {
+  const kunci = typeof rahasia === "string" ? dariBase32(rahasia) : rahasia;
   const langkah = Buffer.alloc(8);
   langkah.writeBigUInt64BE(BigInt(Math.floor(sekarang / 30_000)));
-  const ringkas = createHmac("sha1", dariBase32(rahasiaBase32)).update(langkah).digest();
+  const ringkas = createHmac("sha1", kunci).update(langkah).digest();
   const geser = ringkas[ringkas.length - 1]! & 0xf;
   return ((ringkas.readUInt32BE(geser) & 0x7fffffff) % 1_000_000).toString().padStart(6, "0");
 }

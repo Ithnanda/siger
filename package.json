@@ -13,6 +13,7 @@
     "test": "vitest run --project unit",
     "test:integrasi": "vitest run --project integrasi",
     "test:e2e": "playwright test",
+    "akun:admin-pertama": "node --env-file-if-exists=.env.local scripts/akun/admin-pertama.ts",
     "db:siapkan": "node scripts/database/siapkan.ts",
     "db:nyala": "node scripts/database/daya.ts nyala",
     "db:mati": "node scripts/database/daya.ts mati",

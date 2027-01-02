@@ -6,6 +6,7 @@ import { twoFactor } from "better-auth/plugins";
 import { eq } from "drizzle-orm";
 import { ambilDb } from "@/bersama/database/koneksi";
 import * as skema from "@/bersama/database/skema";
+import { catat } from "@/fitur/riwayat/catat";
 import { bacaEnvAuth } from "./env";
 
 export const SANDI_MINIMAL = 12;
@@ -14,6 +15,12 @@ const DELAPAN_JAM = 8 * 60 * 60;
 async function akunAktif(userId: string): Promise<boolean> {
   const [akun] = await ambilDb().select({ aktif: skema.user.aktif }).from(skema.user).where(eq(skema.user.id, userId));
   return akun?.aktif === true;
+}
+
+// Satu-satunya perubahan akun yang dilakukan Better Auth sendiri adalah menyalakan dua langkah.
+async function catatDuaLangkah(akun: { id: string; name: string } & Record<string, unknown>): Promise<void> {
+  if (akun.twoFactorEnabled !== true) return;
+  await ambilDb().transaction((tx) => catat(tx, { pelakuId: akun.id, aksi: "akun.pasang_2fa", objek: akun.name }));
 }
 
 function buatAuth() {
@@ -43,6 +50,7 @@ function buatAuth() {
     },
     databaseHooks: {
       session: { create: { before: async (sesi) => ((await akunAktif(sesi.userId)) ? undefined : false) } },
+      user: { update: { after: catatDuaLangkah } },
     },
     hooks: {
       // Tanpa ini, permintaan buatan sendiri bisa meminta kode dua langkah dilewati selama 30 hari.

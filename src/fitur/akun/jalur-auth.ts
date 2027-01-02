@@ -2,7 +2,6 @@
 const TERBUKA = new Set([
   "POST /sign-in/email",
   "POST /sign-out",
-  "POST /two-factor/enable",
   "POST /two-factor/verify-totp",
   "POST /two-factor/verify-backup-code",
   "GET /get-session",

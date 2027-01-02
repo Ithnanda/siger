@@ -5,7 +5,6 @@ describe("jalurDiizinkan", () => {
   it.each([
     ["POST", "/sign-in/email"],
     ["POST", "/sign-out"],
-    ["POST", "/two-factor/enable"],
     ["POST", "/two-factor/verify-totp"],
     ["POST", "/two-factor/verify-backup-code"],
     ["GET", "/get-session"],
@@ -15,6 +14,7 @@ describe("jalurDiizinkan", () => {
 
   it.each([
     ["POST", "/sign-up/email"],
+    ["POST", "/two-factor/enable"],
     ["POST", "/two-factor/disable"],
     ["POST", "/two-factor/generate-backup-codes"],
     ["POST", "/two-factor/get-totp-uri"],
