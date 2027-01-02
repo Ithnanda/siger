@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "dev:dasbor": "node scripts/dasbor/jalankan.ts dev",
+    "start:dasbor": "node scripts/dasbor/jalankan.ts start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
